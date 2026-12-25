@@ -2,9 +2,12 @@ package com.tragicbosses.apis;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -19,6 +22,16 @@ public final class ApisRegistry {
     public static EntityType<ApisEntity> APIS;
     public static EntityType<SolarBomb> SOLAR_BOMB;
 
+    public static Item HEART, HELMET, CHESTPLATE, LEGGINGS, BOOTS;
+
+    private static Item.Properties epic(CreativeModeTab tab) {
+        return new Item.Properties().tab(tab).rarity(Rarity.EPIC).fireResistant();
+    }
+
+    private static Item armor(EquipmentSlot slot) {
+        return new ArmorItem(ApisArmor.INSTANCE, slot, epic(CreativeModeTab.TAB_COMBAT));
+    }
+
     public static ResourceLocation id(String path) {
         return new ResourceLocation(MODID, path);
     }
@@ -28,6 +41,18 @@ public final class ApisRegistry {
         event.register(ForgeRegistries.Keys.ITEMS, helper -> helper.register(id("apis_spawn_egg"),
                 new ForgeSpawnEggItem(() -> APIS, 0x6B1F0E, 0xF2A21C,
                         new Item.Properties().tab(CreativeModeTab.TAB_MISC))));
+        event.register(ForgeRegistries.Keys.ITEMS, helper -> {
+            HEART = new Item(epic(CreativeModeTab.TAB_MISC));
+            HELMET = armor(EquipmentSlot.HEAD);
+            CHESTPLATE = armor(EquipmentSlot.CHEST);
+            LEGGINGS = armor(EquipmentSlot.LEGS);
+            BOOTS = armor(EquipmentSlot.FEET);
+            helper.register(id("apis_heart"), HEART);
+            helper.register(id("apis_helmet"), HELMET);
+            helper.register(id("apis_chestplate"), CHESTPLATE);
+            helper.register(id("apis_leggings"), LEGGINGS);
+            helper.register(id("apis_boots"), BOOTS);
+        });
         event.register(ForgeRegistries.Keys.ENTITY_TYPES, helper -> {
             APIS = EntityType.Builder.of(ApisEntity::new, MobCategory.MONSTER)
                     .sized(1.385F, 3.325F).fireImmune().clientTrackingRange(10).build("apis");

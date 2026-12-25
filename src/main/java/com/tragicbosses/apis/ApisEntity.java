@@ -27,7 +27,9 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
 import net.minecraft.world.entity.projectile.SmallFireball;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -45,7 +47,7 @@ public class ApisEntity extends Monster implements PowerableMob {
     private static final float DAMAGE_CAP = 25F;
 
     private final ServerBossEvent bar = new ServerBossEvent(getDisplayName(),
-            BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+            BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.PROGRESS);
     private int reflectionBuffer;
 
     private static EntityDataAccessor<Integer> data() {
@@ -55,12 +57,12 @@ public class ApisEntity extends Monster implements PowerableMob {
     public ApisEntity(EntityType<? extends ApisEntity> type, Level level) {
         super(type, level);
         maxUpStep = 2.0F;
-        xpReward = 1000;
+        xpReward = 550;
     }
 
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 160.0).add(Attributes.MOVEMENT_SPEED, 0.375)
+                .add(Attributes.MAX_HEALTH, 215.0).add(Attributes.MOVEMENT_SPEED, 0.375)
                 .add(Attributes.ATTACK_DAMAGE, 12.0).add(Attributes.FOLLOW_RANGE, 32.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.ARMOR, 16.0);
     }
@@ -290,6 +292,16 @@ public class ApisEntity extends Monster implements PowerableMob {
         super.doPush(entity);
         if (!level.isClientSide && isReflecting() && tickCount % 10 == 0 && entity instanceof LivingEntity) {
             entity.hurt(DamageSource.mobAttack(this), 1F);
+        }
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, recentlyHit);
+        for (Item item : new Item[] {ApisRegistry.HEART, ApisRegistry.HELMET, ApisRegistry.CHESTPLATE,
+                ApisRegistry.LEGGINGS, ApisRegistry.BOOTS}) {
+            ItemEntity drop = spawnAtLocation(item);
+            if (drop != null) drop.setExtendedLifetime();
         }
     }
 

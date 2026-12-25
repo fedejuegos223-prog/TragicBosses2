@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:gold_block"
+  },
+  "B": {
+   "item": "minecraft:blaze_powder"
+  },
+  "C": {
+   "item": "minecraft:redstone_block"
+  },
+  "D": {
+   "item": "minecraft:ghast_tear"
+  },
+  "E": {
+   "item": "minecraft:fire_charge"
+  }
+ },
+ "result": {
+  "item": "tragicbosses:apis_spawn_egg"
+ }
+}

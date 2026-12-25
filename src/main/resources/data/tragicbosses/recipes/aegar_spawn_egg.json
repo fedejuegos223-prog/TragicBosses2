@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:emerald_block"
+  },
+  "B": {
+   "item": "minecraft:ender_eye"
+  },
+  "C": {
+   "item": "minecraft:sea_lantern"
+  },
+  "D": {
+   "item": "minecraft:ghast_tear"
+  },
+  "E": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "item": "tragicbosses:aegar_spawn_egg"
+ }
+}

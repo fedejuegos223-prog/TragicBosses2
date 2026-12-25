@@ -9,5 +9,10 @@
  "item.tragicbosses.aegar_boots": "Botas de Aegar",
  "entity.tragicbosses.apis": "Apis",
  "entity.tragicbosses.solar_bomb": "Solar Bomb",
- "item.tragicbosses.apis_spawn_egg": "Apis Spawn Egg"
+ "item.tragicbosses.apis_spawn_egg": "Apis Spawn Egg",
+ "item.tragicbosses.apis_helmet": "Apis Helmet",
+ "item.tragicbosses.apis_chestplate": "Apis Chestplate",
+ "item.tragicbosses.apis_leggings": "Apis Leggings",
+ "item.tragicbosses.apis_boots": "Apis Boots",
+ "item.tragicbosses.apis_heart": "Apis Heart"
 }
