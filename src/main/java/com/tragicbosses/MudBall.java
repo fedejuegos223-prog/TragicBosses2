@@ -36,7 +36,7 @@ public class MudBall extends ThrowableItemProjectile {
 
     @Override protected void onHitEntity(EntityHitResult result) {
         if (result.getEntity() instanceof LivingEntity living
-                && living.hurt(DamageSource.thrown(this, getOwner()), 6F)) {
+                && living.hurt(DamageSource.thrown(this, getOwner()), 9F)) {
             living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
             living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));
         }

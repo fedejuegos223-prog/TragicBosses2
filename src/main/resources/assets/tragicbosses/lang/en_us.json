@@ -32,5 +32,14 @@
  "advancements.tragicbosses.kill_claymation.description": "Defeat Claymation",
  "advancements.tragicbosses.hunter.title": "Tragedy Hunter",
  "advancements.tragicbosses.hunter.description": "Defeat every boss",
- "entity.tragicbosses.mud_ball": "Mud Ball"
+ "entity.tragicbosses.mud_ball": "Mud Ball",
+ "advancements.tragicbosses.kill_empariah.title": "El invierno termina",
+ "advancements.tragicbosses.kill_empariah.description": "Derrota a Empariah",
+ "entity.tragicbosses.empariah": "Empariah",
+ "item.tragicbosses.empariah_spawn_egg": "Huevo de Empariah",
+ "item.tragicbosses.empariah_heart": "Corazón de Empariah",
+ "item.tragicbosses.empariah_helmet": "Casco de Empariah",
+ "item.tragicbosses.empariah_chestplate": "Pechera de Empariah",
+ "item.tragicbosses.empariah_leggings": "Pantalones de Empariah",
+ "item.tragicbosses.empariah_boots": "Botas de Empariah"
 }

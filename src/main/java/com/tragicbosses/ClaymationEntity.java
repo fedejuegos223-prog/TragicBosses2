@@ -34,7 +34,7 @@ public class ClaymationEntity extends BossBase {
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 200).add(Attributes.ARMOR, 18)
-                .add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 14)
+                .add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 20)
                 .add(Attributes.FOLLOW_RANGE, 32).add(Attributes.KNOCKBACK_RESISTANCE, 1);
     }
 
@@ -131,7 +131,7 @@ public class ClaymationEntity extends BossBase {
         if (actionTicks() == 12) {
             clayBurst(getX(), getY() + 0.5, getZ(), 50, 1.4);
             playSound(SoundEvents.SLIME_JUMP, 3F, 0.5F);
-            if (distanceTo(target) < 3.5F && target.hurt(DamageSource.mobAttack(this), 10F)) {
+            if (distanceTo(target) < 3.5F && target.hurt(DamageSource.mobAttack(this), 16F)) {
                 target.setDeltaMovement(target.getDeltaMovement().add(0, 0.55, 0));
                 target.hurtMarked = true;
             }

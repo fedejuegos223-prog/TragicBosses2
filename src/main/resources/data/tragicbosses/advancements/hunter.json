@@ -39,6 +39,14 @@
      "type": "tragicbosses:claymation"
     }
    }
+  },
+  "empariah": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:empariah"
+    }
+   }
   }
  }
 }

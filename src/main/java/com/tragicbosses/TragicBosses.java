@@ -62,6 +62,23 @@ public class TragicBosses {
                 new Item.Properties().tab(CreativeModeTab.TAB_COMBAT).rarity(Rarity.EPIC).fireResistant()));
     }
 
+    public static final RegistryObject<EntityType<EmpariahEntity>> EMPARIAH = ENTITIES.register("empariah",
+            () -> EntityType.Builder.of(EmpariahEntity::new, MobCategory.MONSTER)
+                    .sized(2.4F, 4.0F).fireImmune().clientTrackingRange(10).build("empariah"));
+    public static final RegistryObject<Item> EMP_EGG = ITEMS.register("empariah_spawn_egg",
+            () -> new ForgeSpawnEggItem(EMPARIAH, 0xE8F2FA, 0x5AC8F0, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+    public static final RegistryObject<Item> EMP_HEART = ITEMS.register("empariah_heart",
+            () -> new Item(new Item.Properties().tab(CreativeModeTab.TAB_MISC).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> EMP_HELMET = empArmor("empariah_helmet", EquipmentSlot.HEAD);
+    public static final RegistryObject<Item> EMP_CHESTPLATE = empArmor("empariah_chestplate", EquipmentSlot.CHEST);
+    public static final RegistryObject<Item> EMP_LEGGINGS = empArmor("empariah_leggings", EquipmentSlot.LEGS);
+    public static final RegistryObject<Item> EMP_BOOTS = empArmor("empariah_boots", EquipmentSlot.FEET);
+
+    private static RegistryObject<Item> empArmor(String name, EquipmentSlot slot) {
+        return ITEMS.register(name, () -> new BossArmorItem("empariah", EmpariahArmor.INSTANCE, slot,
+                new Item.Properties().tab(CreativeModeTab.TAB_COMBAT).rarity(Rarity.EPIC).fireResistant()));
+    }
+
     public TragicBosses() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(bus);
@@ -69,6 +86,7 @@ public class TragicBosses {
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(AEGAR.get(), AegarEntity.attributes().build());
             e.put(CLAYMATION.get(), ClaymationEntity.attributes().build());
+            e.put(EMPARIAH.get(), EmpariahEntity.attributes().build());
         });
     }
 }

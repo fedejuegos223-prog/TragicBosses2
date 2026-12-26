@@ -23,7 +23,7 @@ public final class ArmorShapes {
         MeshDefinition mesh = HumanoidModel.createMesh(new CubeDeformation(slot == EquipmentSlot.LEGS ? 0.5F : 1.0F), 0.0F);
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
-        boolean apis = set.equals("apis"), aegar = set.equals("aegar");
+        boolean apis = set.equals("apis"), aegar = set.equals("aegar"), frost = set.equals("empariah");
         if (slot == EquipmentSlot.HEAD) {
             PartDefinition head = root.getChild("head");
             if (apis) {
@@ -34,7 +34,7 @@ public final class ArmorShapes {
                 }
                 box(head, "snout", -3, -3, -6, 6, 3, 1);
             } else {
-                int tall = aegar ? 4 : 2;
+                int tall = aegar || frost ? 4 : 2;
                 box(head, "crest", -1, -10 - tall, -4, 2, tall + 1, 2);
                 for (int s : new int[]{-1, 1}) {
                     box(head, "spike_a" + s, s < 0 ? -4 : 2, -9 - tall, -3, 2, tall, 2);
@@ -48,7 +48,7 @@ public final class ArmorShapes {
                 PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
                 float x = s < 0 ? -5 : -1;
                 box(arm, "pad", x, -4, -3, 6, 4, 6);
-                if (apis || aegar) {
+                if (apis || aegar || frost) {
                     box(arm, "tip", s < 0 ? -6 : 4, -7, -1, 2, 4, 2);
                     box(arm, "tip2", s < 0 ? -3 : 1, -6, -1, 2, 2, 2);
                 }
@@ -58,7 +58,11 @@ public final class ArmorShapes {
             for (int s : new int[]{-1, 1}) {
                 PartDefinition leg = root.getChild(s < 0 ? "right_leg" : "left_leg");
                 box(leg, "cuff", s < 0 ? -4 : 2, 5, -1, 2, 3, 2);
-                if (apis || aegar) box(leg, "fin", s < 0 ? -5 : 4, 3, -1, 1, 3, 2);
+                if (apis || aegar || frost) box(leg, "fin", s < 0 ? -5 : 4, 3, -1, 1, 3, 2);
+                if (frost) {
+                    box(leg, "toe_a", -2, 10, -5, 1, 2, 2);
+                    box(leg, "toe_b", 1, 10, -5, 1, 2, 2);
+                }
             }
         }
         return LayerDefinition.create(mesh, 64, 64).bakeRoot();
