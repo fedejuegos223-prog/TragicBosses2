@@ -11,14 +11,14 @@ public class ClientSetup {
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(AegarModel.LAYER, AegarModel::createLayer);
-        event.registerLayerDefinition(BossModel.APIS, BossModel::apisLayer);
-        event.registerLayerDefinition(BossModel.CLAY, BossModel::clayLayer);
+        event.registerLayerDefinition(ClayModel.LAYER, ClayModel::createLayer);
     }
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(TragicBosses.AEGAR.get(), AegarRenderer::new);
-        event.registerEntityRenderer(TragicBosses.CLAYMATION.get(), BossRenderer::new);
+        event.registerEntityRenderer(TragicBosses.CLAYMATION.get(), ClayRenderer::new);
+        event.registerEntityRenderer(TragicBosses.MUD_BALL.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.6F, false));
         event.registerEntityRenderer(TragicBosses.MORTAR.get(), ctx -> new ThrownItemRenderer<>(ctx, 3.5F, true));
     }
 }

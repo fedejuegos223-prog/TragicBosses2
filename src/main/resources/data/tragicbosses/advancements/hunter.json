@@ -1,0 +1,44 @@
+{
+ "parent": "tragicbosses:root",
+ "display": {
+  "icon": {
+   "item": "tragicbosses:aegar_heart"
+  },
+  "title": {
+   "translate": "advancements.tragicbosses.hunter.title"
+  },
+  "description": {
+   "translate": "advancements.tragicbosses.hunter.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "aegar": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:aegar"
+    }
+   }
+  },
+  "apis": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:apis"
+    }
+   }
+  },
+  "claymation": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:claymation"
+    }
+   }
+  }
+ }
+}

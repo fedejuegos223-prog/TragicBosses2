@@ -44,7 +44,10 @@ public class TragicBosses {
 
     public static final RegistryObject<EntityType<ClaymationEntity>> CLAYMATION = ENTITIES.register("claymation",
             () -> EntityType.Builder.of(ClaymationEntity::new, MobCategory.MONSTER)
-                    .sized(1.375F, 2.575F).fireImmune().clientTrackingRange(10).build("claymation"));
+                    .sized(1.9F, 3.3F).fireImmune().clientTrackingRange(10).build("claymation"));
+    public static final RegistryObject<EntityType<MudBall>> MUD_BALL = ENTITIES.register("mud_ball",
+            () -> EntityType.Builder.<MudBall>of(MudBall::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(2).build("mud_ball"));
     public static final RegistryObject<Item> CLAY_EGG = ITEMS.register("claymation_spawn_egg",
             () -> new ForgeSpawnEggItem(CLAYMATION, 0x8A4B32, 0xE08A50, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
     public static final RegistryObject<Item> CLAY_HEART = ITEMS.register("claymation_heart",

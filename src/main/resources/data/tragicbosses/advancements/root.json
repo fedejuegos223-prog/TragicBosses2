@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "tragicbosses:aegar_spawn_egg"
+  },
+  "title": {
+   "translate": "advancements.tragicbosses.root.title"
+  },
+  "description": {
+   "translate": "advancements.tragicbosses.root.description"
+  },
+  "frame": "task",
+  "show_toast": false,
+  "announce_to_chat": false,
+  "hidden": false,
+  "background": "minecraft:textures/block/deepslate_tiles.png"
+ },
+ "criteria": {
+  "tick": {
+   "trigger": "minecraft:tick"
+  }
+ }
+}

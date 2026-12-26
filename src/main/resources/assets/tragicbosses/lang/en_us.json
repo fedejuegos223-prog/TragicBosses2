@@ -21,5 +21,16 @@
  "item.tragicbosses.claymation_helmet": "Casco de Claymation",
  "item.tragicbosses.claymation_chestplate": "Pechera de Claymation",
  "item.tragicbosses.claymation_leggings": "Pantalones de Claymation",
- "item.tragicbosses.claymation_boots": "Botas de Claymation"
+ "item.tragicbosses.claymation_boots": "Botas de Claymation",
+ "advancements.tragicbosses.root.title": "Tragic Bosses",
+ "advancements.tragicbosses.root.description": "Defeat the bosses",
+ "advancements.tragicbosses.kill_aegar.title": "Broken Crystal",
+ "advancements.tragicbosses.kill_aegar.description": "Defeat Aegar",
+ "advancements.tragicbosses.kill_apis.title": "The Sun Goes Out",
+ "advancements.tragicbosses.kill_apis.description": "Defeat Apis",
+ "advancements.tragicbosses.kill_claymation.title": "Back to Mud",
+ "advancements.tragicbosses.kill_claymation.description": "Defeat Claymation",
+ "advancements.tragicbosses.hunter.title": "Tragedy Hunter",
+ "advancements.tragicbosses.hunter.description": "Defeat every boss",
+ "entity.tragicbosses.mud_ball": "Mud Ball"
 }

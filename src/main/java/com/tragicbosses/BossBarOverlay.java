@@ -16,7 +16,7 @@ public class BossBarOverlay {
         var boss = event.getBossEvent();
         if (boss.getColor() != BossEvent.BossBarColor.RED
                 || !(boss.getName().getContents() instanceof TranslatableContents text)
-                || !(text.getKey().equals("entity.tragicbosses.aegar") || text.getKey().equals("entity.tragicbosses.claymation"))) return;
+                || !text.getKey().equals("entity.tragicbosses.aegar")) return;
         event.setCanceled(true);
         var pose = event.getPoseStack();
         var mc = Minecraft.getInstance();

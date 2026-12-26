@@ -74,6 +74,16 @@ public class ApisModel extends HierarchicalModel<ApisEntity> {
                 leftArm.zRot = 0.125F * w - 0.125F;
             }
         }
+        if (apis.deathTime > 0) {
+            float d = Math.min(1F, apis.deathTime / 160F) * 12F;
+            head.y -= d;
+            rightArm.x -= d;
+            leftArm.x += d;
+            rightLeg.x -= d * 0.5F;
+            leftLeg.x += d * 0.5F;
+            rightLeg.y += d;
+            leftLeg.y += d;
+        }
     }
 
     /** Onda triangular entre -1 y 1. */

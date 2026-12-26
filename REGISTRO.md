@@ -4,6 +4,9 @@
 Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de TragicMC 2 (TragicNeko), GPL-3.0.
 
 ## Reglas del proyecto
+- Ningún jefe repite poderes de otro jefe.
+- Todos los items miden 16x16 px.
+- Todos los jefes mueren con la animación de Aegar (rayos del color de cada jefe).
 - No modificar Aegar salvo que el autor lo pida.
 - Trabajar los jefes de uno en uno; no hacer cambios sin que el autor lo pida.
 - Actualizar este archivo en cada cambio.
@@ -11,17 +14,19 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 ## Organización
 - Desde 0.7.0 todo se compila desde `src/`. La carpeta `base/` (jar 0.4.0) ya no se usa.
 - `src/main/java/com/tragicbosses/`: Aegar y Claymation. `apis/`: Apis.
+- `DeathRays`: rayos de muerte compartidos. Logros en `data/tragicbosses/advancements/`.
 - `BossArmorItem` y `ArmorShapes`: armaduras con relieve de los tres jefes.
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Claymation (0.7.x, sin probar)
-- Vida 200, 500 de experiencia. Forma de arcilla (inmune a proyectiles, devuelve efectos dañinos, salta)
-  y forma Apis (`ShifterBase`, independiente del Apis de `apis/`). El original tenía 9 formas.
-- Furia a media vida (+20). Muerte estilo dragón.
-- Suelta: corazón y armadura de Claymation (protección como netherite).
-- Huevo (receta, filas): bloque de magma, piedra luminosa, bloque de magma / vara de blaze,
-  lágrima de ghast, vara de blaze / bloque de magma, piedra luminosa, bloque de magma.
+## Claymation (0.8.0)
+- Vida 200, armadura 18, daño 14, 500 de experiencia. Altura 3.3 bloques. Golem de arcilla (`ClayModel`).
+- Ya NO se transforma en Apis. Poderes propios (`ClaymationEntity`): bolas de barro (`MudBall`: lentitud y
+  ceguera breve), hundimiento (charco que emerge bajo el jugador; invulnerable como charco), trampa de arcilla,
+  remodelarse (recupera 20; un golpe de 8 o más lo interrumpe), devolver efectos dañinos, inmune a proyectiles.
+- Barra naranja con arcilla picada (`ClayBossBar`); en furia se oscurece y se agrieta.
+- Suelta corazón y armadura de Claymation. Huevo (filas): magma, terracota, magma / vara de blaze,
+  lágrima de ghast, vara de blaze / magma, terracota, magma.
 
 ## Aegar
 - Vida 200, daño 26, armadura 24, 500 de experiencia. Tiene cristal y mortero (ver clases Aegar*).
@@ -56,6 +61,11 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - 0.7.1 (pendiente de compilar y probar): corregido el cierre del juego "Failed to create model for
   tragicbosses:apis". La forma Apis de Claymation usaba el mismo nombre de capa que `ApisModel`;
   ahora usa `claymation_apis` (capa y textura).
+
+- 0.8.0 (pendiente de compilar y probar): Claymation con poderes propios, modelo nuevo, 3.3 bloques y barra
+  naranja; receta con terracota; muerte estilo Aegar en Apis; logros "Cristal roto", "El sol se apaga",
+  "De vuelta al barro" y "Cazador de tragedias"; iconos de armadura con borde definido.
+  Al agregar un jefe: sumar su logro y su criterio en `hunter.json`.
 
 ## Pendientes
 - Jefes: Empariah (Yeti), Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.

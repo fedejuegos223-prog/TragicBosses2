@@ -98,7 +98,7 @@ public class ApisEntity extends Monster implements PowerableMob {
 
     @Override
     public boolean isPowered() {
-        return isReflecting();
+        return isReflecting() && isAlive();
     }
 
     private void countDown(EntityDataAccessor<Integer> key) {
@@ -296,12 +296,33 @@ public class ApisEntity extends Monster implements PowerableMob {
     }
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
-        super.dropCustomDeathLoot(source, looting, recentlyHit);
-        for (Item item : new Item[] {ApisRegistry.HEART, ApisRegistry.HELMET, ApisRegistry.CHESTPLATE,
-                ApisRegistry.LEGGINGS, ApisRegistry.BOOTS}) {
-            ItemEntity drop = spawnAtLocation(item);
-            if (drop != null) drop.setExtendedLifetime();
+    protected void dropAllDeathLoot(DamageSource source) {}
+
+    /** Muerte igual a la de Aegar: se eleva, estalla y suelta el botín a los 8 segundos. */
+    @Override
+    protected void tickDeath() {
+        deathTime++;
+        setNoGravity(true);
+        setDeltaMovement(Vec3.ZERO);
+        setPos(getX(), getY() + 0.02, getZ());
+        if (level.isClientSide) {
+            if (deathTime % 4 == 0) level.addParticle(ParticleTypes.EXPLOSION, true,
+                    getRandomX(1), getRandomY(), getRandomZ(1), 0, 0, 0);
+            if (deathTime >= 158) level.addParticle(ParticleTypes.EXPLOSION_EMITTER, true,
+                    getX(), getY() + 1.5, getZ(), 0, 0, 0);
+            return;
+        }
+        bar.setProgress(0);
+        if (deathTime % 20 == 0) playSound(SoundEvents.GENERIC_EXPLODE, 1.5F, 1.2F);
+        if (deathTime >= 160 && !isRemoved()) {
+            for (Item item : new Item[] {ApisRegistry.HEART, ApisRegistry.HELMET, ApisRegistry.CHESTPLATE,
+                    ApisRegistry.LEGGINGS, ApisRegistry.BOOTS}) {
+                ItemEntity drop = spawnAtLocation(item);
+                if (drop != null) drop.setExtendedLifetime();
+            }
+            net.minecraft.world.entity.ExperienceOrb.award(
+                    (net.minecraft.server.level.ServerLevel) level, position(), xpReward);
+            remove(Entity.RemovalReason.KILLED);
         }
     }
 
@@ -360,7 +381,7 @@ public class ApisEntity extends Monster implements PowerableMob {
     protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.RAVAGER_HURT; }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.RAVAGER_DEATH; }
+    protected SoundEvent getDeathSound() { return SoundEvents.ENDER_DRAGON_DEATH; }
 
     @Override
     public int getAmbientSoundInterval() { return 120; }
