@@ -5,7 +5,7 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 
 ## Reglas del proyecto
 - Ningún jefe repite poderes de otro jefe.
-- Todos los items miden 16x16 px.
+- Todos los items miden 16x16 px. Excepción pedida por el autor: los corazones son sus dibujos de 32x32.
 - Todos los jefes mueren con la animación de Aegar (rayos del color de cada jefe).
 - No modificar Aegar salvo que el autor lo pida.
 - Trabajar los jefes de uno en uno; no hacer cambios sin que el autor lo pida.
@@ -19,8 +19,17 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
+## Empariah / Yeti (0.9.0, sin probar)
+- Vida 185 (+20 en furia), armadura 22, golpe 16, 500 de experiencia, unos 4 bloques. Modelo nuevo (`EmpariahModel`).
+- Poderes: aliento helado (2 por segundo y congela, 3 s), rugido (4 y empuja, bajo media vida),
+  picos de hielo en línea (12), carámbanos con marca previa (8, un solo golpe por tanda).
+- Barra celeste con copos (`FrostBossBar`). Suelta corazón y armadura (protección como netherite).
+- Huevo (filas): diamante, hielo azul, diamante / cubo de nieve en polvo, lágrima de ghast, cubo de nieve
+  en polvo / diamante, hielo azul, diamante.
+- Logro "El invierno termina" (`kill_empariah.json`), sumado a `hunter.json`.
+
 ## Claymation (0.8.0)
-- Vida 200, armadura 18, daño 14, 500 de experiencia. Altura 3.3 bloques. Golem de arcilla (`ClayModel`).
+- Vida 200, armadura 18, daño 20 (0.9.0), 500 de experiencia. Altura 3.3 bloques. Golem de arcilla (`ClayModel`).
 - Ya NO se transforma en Apis. Poderes propios (`ClaymationEntity`): bolas de barro (`MudBall`: lentitud y
   ceguera breve), hundimiento (charco que emerge bajo el jugador; invulnerable como charco), trampa de arcilla,
   remodelarse (recupera 20; un golpe de 8 o más lo interrumpe), devolver efectos dañinos, inmune a proyectiles.
@@ -62,13 +71,17 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
   tragicbosses:apis". La forma Apis de Claymation usaba el mismo nombre de capa que `ApisModel`;
   ahora usa `claymation_apis` (capa y textura).
 
-- 0.8.0 (pendiente de compilar y probar): Claymation con poderes propios, modelo nuevo, 3.3 bloques y barra
+- 0.8.0 (probada por el autor: funciona perfecto): Claymation con poderes propios, modelo nuevo, 3.3 bloques y barra
   naranja; receta con terracota; muerte estilo Aegar en Apis; logros "Cristal roto", "El sol se apaga",
   "De vuelta al barro" y "Cazador de tragedias"; iconos de armadura con borde definido.
   Al agregar un jefe: sumar su logro y su criterio en `hunter.json`.
 
+- 0.9.0 (pendiente de compilar y probar): Empariah completo; corazones nuevos de los 4 jefes; Claymation
+  golpe 20, emerger 16, bola de barro 9; `mods.toml` corregido. Compilar siempre desde cero (el jar 0.8.0
+  traía clases viejas: BossModel, BossRenderer, ShifterBase).
+
 ## Pendientes
-- Jefes: Empariah (Yeti), Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.
+- Jefes: Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.
