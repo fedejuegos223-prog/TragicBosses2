@@ -28,7 +28,7 @@ public class BossRenderer extends MobRenderer<BossBase, BossModel> {
     }
 
     @Override public ResourceLocation getTextureLocation(BossBase e) {
-        return texture(isClay(e) ? "claymation" : e.isHyper() ? "apiscombat2" : e.action() != 0 ? "apiscombat" : "apis");
+        return texture(isClay(e) ? "claymation" : e.isHyper() ? "apiscombat2" : e.action() != 0 ? "apiscombat" : "claymation_apis");
     }
 
     @Override protected void scale(BossBase e, PoseStack pose, float partial) {

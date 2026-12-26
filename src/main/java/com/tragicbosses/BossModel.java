@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class BossModel extends EntityModel<BossBase> {
-    public static final ModelLayerLocation APIS = new ModelLayerLocation(new ResourceLocation(TragicBosses.ID, "apis"), "main");
+    public static final ModelLayerLocation APIS = new ModelLayerLocation(new ResourceLocation(TragicBosses.ID, "claymation_apis"), "main");
     public static final ModelLayerLocation CLAY = new ModelLayerLocation(new ResourceLocation(TragicBosses.ID, "claymation"), "main");
     private final ModelPart root, head, body, rightArm, leftArm, rightLeg, leftLeg;
 

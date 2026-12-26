@@ -3,7 +3,7 @@ loaderVersion="[43,)"
 license="GPL-3.0"
 [[mods]]
 modId="tragicbosses"
-version="0.7.0"
+version="0.7.1"
 displayName="TragicMC Bosses"
 credits="Mod original TragicMC 2 por TragicNeko"
 description="Port de los jefes de TragicMC 2 a 1.19.2."

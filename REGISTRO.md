@@ -15,7 +15,7 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Claymation (0.7.0, sin probar)
+## Claymation (0.7.x, sin probar)
 - Vida 200, 500 de experiencia. Forma de arcilla (inmune a proyectiles, devuelve efectos dañinos, salta)
   y forma Apis (`ShifterBase`, independiente del Apis de `apis/`). El original tenía 9 formas.
 - Furia a media vida (+20). Muerte estilo dragón.
@@ -52,6 +52,10 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - 0.7.0 (pendiente de compilar y probar): ahora todo el mod se compila desde `src/` (ya no usa `base/`).
   Claymation (vida 200; arcilla y forma Apis; corazón, armadura y receta). Armaduras con relieve
   (`ArmorShapes`, `BossArmorItem`) e iconos nuevos para Aegar, Apis y Claymation.
+
+- 0.7.1 (pendiente de compilar y probar): corregido el cierre del juego "Failed to create model for
+  tragicbosses:apis". La forma Apis de Claymation usaba el mismo nombre de capa que `ApisModel`;
+  ahora usa `claymation_apis` (capa y textura).
 
 ## Pendientes
 - Jefes: Empariah (Yeti), Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.
