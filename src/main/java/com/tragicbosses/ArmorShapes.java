@@ -1,0 +1,66 @@
+package com.tragicbosses;
+
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.world.entity.EquipmentSlot;
+
+/** Formas de las armaduras: coronas, cuernos, hombreras y aletas. Solo cliente. */
+public final class ArmorShapes {
+    private static final Map<String, HumanoidModel<net.minecraft.world.entity.LivingEntity>> CACHE = new HashMap<>();
+
+    public static HumanoidModel<?> get(String set, EquipmentSlot slot) {
+        return CACHE.computeIfAbsent(set + slot.getName(), k -> new HumanoidModel<>(build(set, slot)));
+    }
+
+    private static void box(PartDefinition part, String name, float x, float y, float z, int w, int h, int d) {
+        part.addOrReplaceChild(name, CubeListBuilder.create().texOffs(0, 40).addBox(x, y, z, w, h, d), PartPose.ZERO);
+    }
+
+    private static net.minecraft.client.model.geom.ModelPart build(String set, EquipmentSlot slot) {
+        MeshDefinition mesh = HumanoidModel.createMesh(new CubeDeformation(slot == EquipmentSlot.LEGS ? 0.5F : 1.0F), 0.0F);
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+        boolean apis = set.equals("apis"), aegar = set.equals("aegar");
+        if (slot == EquipmentSlot.HEAD) {
+            PartDefinition head = root.getChild("head");
+            if (apis) {
+                for (int s : new int[]{-1, 1}) {
+                    box(head, "horn_a" + s, s < 0 ? -8 : 5, -7, -2, 3, 2, 2);
+                    box(head, "horn_b" + s, s < 0 ? -9 : 7, -11, -2, 2, 5, 2);
+                    box(head, "horn_c" + s, s < 0 ? -8 : 7, -13, -2, 1, 2, 2);
+                }
+                box(head, "snout", -3, -3, -6, 6, 3, 1);
+            } else {
+                int tall = aegar ? 4 : 2;
+                box(head, "crest", -1, -10 - tall, -4, 2, tall + 1, 2);
+                for (int s : new int[]{-1, 1}) {
+                    box(head, "spike_a" + s, s < 0 ? -4 : 2, -9 - tall, -3, 2, tall, 2);
+                    box(head, "spike_b" + s, s < 0 ? -6 : 4, -8 - tall, 0, 2, tall, 2);
+                    box(head, "side" + s, s < 0 ? -7 : 5, -7, -3, 2, 3, 2);
+                }
+            }
+        }
+        if (slot == EquipmentSlot.CHEST) {
+            for (int s : new int[]{-1, 1}) {
+                PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
+                float x = s < 0 ? -5 : -1;
+                box(arm, "pad", x, -4, -3, 6, 4, 6);
+                if (apis || aegar) {
+                    box(arm, "tip", s < 0 ? -6 : 4, -7, -1, 2, 4, 2);
+                    box(arm, "tip2", s < 0 ? -3 : 1, -6, -1, 2, 2, 2);
+                }
+            }
+        }
+        if (slot == EquipmentSlot.FEET) {
+            for (int s : new int[]{-1, 1}) {
+                PartDefinition leg = root.getChild(s < 0 ? "right_leg" : "left_leg");
+                box(leg, "cuff", s < 0 ? -4 : 2, 5, -1, 2, 3, 2);
+                if (apis || aegar) box(leg, "fin", s < 0 ? -5 : 4, 3, -1, 1, 3, 2);
+            }
+        }
+        return LayerDefinition.create(mesh, 64, 64).bakeRoot();
+    }
+}

@@ -14,5 +14,12 @@
  "item.tragicbosses.apis_chestplate": "Pechera de Apis",
  "item.tragicbosses.apis_leggings": "Pantalones de Apis",
  "item.tragicbosses.apis_boots": "Botas de Apis",
- "item.tragicbosses.apis_heart": "Corazón de Apis"
+ "item.tragicbosses.apis_heart": "Corazón de Apis",
+ "entity.tragicbosses.claymation": "Claymation",
+ "item.tragicbosses.claymation_spawn_egg": "Huevo de Claymation",
+ "item.tragicbosses.claymation_heart": "Corazón de Claymation",
+ "item.tragicbosses.claymation_helmet": "Casco de Claymation",
+ "item.tragicbosses.claymation_chestplate": "Pechera de Claymation",
+ "item.tragicbosses.claymation_leggings": "Pantalones de Claymation",
+ "item.tragicbosses.claymation_boots": "Botas de Claymation"
 }

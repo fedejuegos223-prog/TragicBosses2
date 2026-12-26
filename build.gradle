@@ -2,7 +2,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '5.1.+'
 }
 
-version = '0.6.0'
+version = '0.7.0'
 group = 'com.tragicbosses'
 archivesBaseName = 'tragicbosses-1.19.2'
 
@@ -19,7 +19,7 @@ dependencies {
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 // Solo contiene lo nuevo (Apis)
-jar { archiveClassifier = 'solo-apis' }
+jar { archiveClassifier = 'sin-registro' }
 jar.finalizedBy 'reobfJar'
 
 // Mod final = lo nuevo + tu jar original, con las clases de Aegar intactas
@@ -29,6 +29,5 @@ tasks.register('modFinal', Jar) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE   // gana lo nuevo (idiomas)
     from { zipTree(tasks.jar.archiveFile) }
     from 'REGISTRO.md'
-    from(zipTree('base/tragicbosses-1_19_2-0_4_0.jar')) { exclude 'META-INF/MANIFEST.MF' }
 }
 build.dependsOn 'modFinal'

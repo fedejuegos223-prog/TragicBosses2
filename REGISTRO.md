@@ -9,14 +9,22 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - Actualizar este archivo en cada cambio.
 
 ## Organización
-- `base/tragicbosses-1_19_2-0_4_0.jar`: mod original (Aegar), compilado; no hay fuentes de Aegar.
-- `src/`: código y recursos nuevos. `modFinal` (build.gradle) une todo en `build/dist/`;
-  los archivos de `src/` reemplazan a los del jar base con la misma ruta.
-- GitHub Actions: `.github/workflows/build.yml` (Gradle 7.6.4).
+- Desde 0.7.0 todo se compila desde `src/`. La carpeta `base/` (jar 0.4.0) ya no se usa.
+- `src/main/java/com/tragicbosses/`: Aegar y Claymation. `apis/`: Apis.
+- `BossArmorItem` y `ArmorShapes`: armaduras con relieve de los tres jefes.
+- `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Aegar (jar base)
-- Vida 200, daño 26, armadura 24, 500 de experiencia. Tiene cristal y mortero (ver clases Aegar* del jar).
+## Claymation (0.7.0, sin probar)
+- Vida 200, 500 de experiencia. Forma de arcilla (inmune a proyectiles, devuelve efectos dañinos, salta)
+  y forma Apis (`ShifterBase`, independiente del Apis de `apis/`). El original tenía 9 formas.
+- Furia a media vida (+20). Muerte estilo dragón.
+- Suelta: corazón y armadura de Claymation (protección como netherite).
+- Huevo (receta, filas): bloque de magma, piedra luminosa, bloque de magma / vara de blaze,
+  lágrima de ghast, vara de blaze / bloque de magma, piedra luminosa, bloque de magma.
+
+## Aegar
+- Vida 200, daño 26, armadura 24, 500 de experiencia. Tiene cristal y mortero (ver clases Aegar*).
 - Suelta: corazón de Aegar y armadura de Aegar (4 piezas).
 - Armadura: protección 3/8/6/3, dureza 3, resistencia a empuje 0.1.
 - Barra de vida propia (`BossBarOverlay`).
@@ -41,8 +49,12 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
   iconos y capas nuevas de la armadura de Aegar (recoloreadas); receta nueva del huevo de Aegar y
   receta del huevo de Apis; barra dorada; pechera en el pecho de Apis.
 
+- 0.7.0 (pendiente de compilar y probar): ahora todo el mod se compila desde `src/` (ya no usa `base/`).
+  Claymation (vida 200; arcilla y forma Apis; corazón, armadura y receta). Armaduras con relieve
+  (`ArmorShapes`, `BossArmorItem`) e iconos nuevos para Aegar, Apis y Claymation.
+
 ## Pendientes
-- Jefes: Claymation, Empariah (Yeti), Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.
+- Jefes: Empariah (Yeti), Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.

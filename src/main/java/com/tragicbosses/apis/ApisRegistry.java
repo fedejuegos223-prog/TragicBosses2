@@ -29,7 +29,7 @@ public final class ApisRegistry {
     }
 
     private static Item armor(EquipmentSlot slot) {
-        return new ArmorItem(ApisArmor.INSTANCE, slot, epic(CreativeModeTab.TAB_COMBAT));
+        return new com.tragicbosses.BossArmorItem("apis", ApisArmor.INSTANCE, slot, epic(CreativeModeTab.TAB_COMBAT));
     }
 
     public static ResourceLocation id(String path) {

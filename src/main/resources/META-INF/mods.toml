@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+license="GPL-3.0"
+[[mods]]
+modId="tragicbosses"
+version="0.7.0"
+displayName="TragicMC Bosses"
+credits="Mod original TragicMC 2 por TragicNeko"
+description="Port de los jefes de TragicMC 2 a 1.19.2."
+[[dependencies.tragicbosses]]
+modId="forge"
+mandatory=true
+versionRange="[43,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tragicbosses]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.19.2,1.20)"
+ordering="NONE"
+side="BOTH"
