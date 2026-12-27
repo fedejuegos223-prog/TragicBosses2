@@ -103,6 +103,26 @@ public class TragicBosses {
                 new Item.Properties().tab(CreativeModeTab.TAB_COMBAT).rarity(Rarity.EPIC).fireResistant()));
     }
 
+    public static final RegistryObject<EntityType<KitsunakumaEntity>> KITSUNAKUMA = ENTITIES.register("kitsunakuma",
+            () -> EntityType.Builder.of(KitsunakumaEntity::new, MobCategory.MONSTER)
+                    .sized(1.4F, 2.8F).fireImmune().clientTrackingRange(10).build("kitsunakuma"));
+    public static final RegistryObject<EntityType<DarkOrb>> DARK_ORB = ENTITIES.register("dark_orb",
+            () -> EntityType.Builder.<DarkOrb>of(DarkOrb::new, MobCategory.MISC)
+                    .sized(0.7F, 0.7F).clientTrackingRange(8).updateInterval(2).noSave().build("dark_orb"));
+    public static final RegistryObject<Item> KIT_EGG = ITEMS.register("kitsunakuma_spawn_egg",
+            () -> new ForgeSpawnEggItem(KITSUNAKUMA, 0xC42018, 0xF2E0B2, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+    public static final RegistryObject<Item> KIT_HEART = ITEMS.register("kitsunakuma_heart",
+            () -> new Item(new Item.Properties().tab(CreativeModeTab.TAB_MISC).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> KIT_HELMET = kitArmor("kitsunakuma_helmet", EquipmentSlot.HEAD);
+    public static final RegistryObject<Item> KIT_CHESTPLATE = kitArmor("kitsunakuma_chestplate", EquipmentSlot.CHEST);
+    public static final RegistryObject<Item> KIT_LEGGINGS = kitArmor("kitsunakuma_leggings", EquipmentSlot.LEGS);
+    public static final RegistryObject<Item> KIT_BOOTS = kitArmor("kitsunakuma_boots", EquipmentSlot.FEET);
+
+    private static RegistryObject<Item> kitArmor(String name, EquipmentSlot slot) {
+        return ITEMS.register(name, () -> new BossArmorItem("kitsunakuma", KitsunakumaArmor.INSTANCE, slot,
+                new Item.Properties().tab(CreativeModeTab.TAB_COMBAT).rarity(Rarity.EPIC).fireResistant()));
+    }
+
     public TragicBosses() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(bus);
@@ -112,6 +132,7 @@ public class TragicBosses {
             e.put(CLAYMATION.get(), ClaymationEntity.attributes().build());
             e.put(EMPARIAH.get(), EmpariahEntity.attributes().build());
             e.put(POLARIS.get(), PolarisEntity.attributes().build());
+            e.put(KITSUNAKUMA.get(), KitsunakumaEntity.attributes().build());
         });
     }
 }

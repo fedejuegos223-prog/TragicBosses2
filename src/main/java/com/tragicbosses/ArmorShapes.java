@@ -24,8 +24,15 @@ public final class ArmorShapes {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
         boolean apis = set.equals("apis"), aegar = set.equals("aegar"), frost = set.equals("empariah") || set.equals("polaris");
-        boolean star = set.equals("polaris");
-        if (slot == EquipmentSlot.HEAD) {
+        boolean star = set.equals("polaris"), fox = set.equals("kitsunakuma");
+        if (fox && slot == EquipmentSlot.HEAD) {
+            PartDefinition head = root.getChild("head");
+            for (int s : new int[]{-1, 1}) {
+                box(head, "ear_a" + s, s < 0 ? -5 : 2, -12, -2, 3, 3, 2);
+                box(head, "ear_b" + s, s < 0 ? -5 : 3, -14, -2, 2, 2, 2);
+            }
+            box(head, "snout", -2, -3, -7, 4, 2, 2);
+        } else if (slot == EquipmentSlot.HEAD) {
             PartDefinition head = root.getChild("head");
             if (apis) {
                 for (int s : new int[]{-1, 1}) {
@@ -49,7 +56,7 @@ public final class ArmorShapes {
                 PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
                 float x = s < 0 ? -5 : -1;
                 box(arm, "pad", x, -4, -3, 6, 4, 6);
-                if (apis || aegar || frost) {
+                if (apis || aegar || frost || fox) {
                     box(arm, "tip", s < 0 ? -6 : 4, -7, -1, 2, 4, 2);
                     box(arm, "tip2", s < 0 ? -3 : 1, -6, -1, 2, 2, 2);
                 }
@@ -64,6 +71,20 @@ public final class ArmorShapes {
                     box(leg, "toe_a", -2, 10, -5, 1, 2, 2);
                     box(leg, "toe_b", 1, 10, -5, 1, 2, 2);
                 }
+            }
+        }
+        if (fox && slot == EquipmentSlot.CHEST) {
+            PartDefinition body = root.getChild("body");
+            for (int i = 0; i < 9; i++) {
+                PartDefinition tail = body.addOrReplaceChild("tail" + i, CubeListBuilder.create().texOffs(0, 40).addBox(-1, -9, 0, 2, 9, 2),
+                        PartPose.offsetAndRotation(0, 10, 3, -0.7F - (i % 2) * 0.25F, 0, (i - 4) * 0.34F));
+                box(tail, "tip", -1.5F, -12, -0.5F, 3, 3, 3);
+            }
+        }
+        if (fox && slot == EquipmentSlot.FEET) {
+            for (int s : new int[]{-1, 1}) {
+                PartDefinition leg = root.getChild(s < 0 ? "right_leg" : "left_leg");
+                for (int c = -2; c <= 1; c += 2) box(leg, "claw" + c, c, 11, -4, 1, 1, 2);
             }
         }
         PartDefinition halo = root.getChild("head").addOrReplaceChild("halo", CubeListBuilder.create(), PartPose.offset(0, -5, 7));

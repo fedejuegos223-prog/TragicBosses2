@@ -97,8 +97,22 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - Regla: los ataques de todos los jefes deben verse claramente (figuras 3D o rayos, no solo partículas).
 - 0.10.0 (pendiente de compilar y probar): Polaris completo y subida de daño del Yeti.
 
+- 0.10.0: probada por el autor sin errores.
+- 0.11.0 (pendiente de compilar y probar): Kitsunakuma. EmpariahModel, EmpariahArmor y FrostBossBar se
+  reconstruyeron desde el jar 0.10.0 porque faltaba su código fuente; comprobar el Yeti. Borradas texturas viejas.
+
+## Kitsunakuma (0.11.0)
+- Vida 105 (+20 en furia), armadura 12, golpe 15, 500 de experiencia, unos 3 bloques. Modelo original
+  (`KitsuneGeometry`) con 4 colas; en furia despliega 9 con llamas azules.
+- Poderes: bolas de energía negra (`DarkOrb`, 11), teletransporte con llamarada naranja (excepción a "no
+  repetir" pedida por el autor), latigazo de colas (13), mareo (náuseas), espejismo (15). Ataca más rápido
+  con menos vida.
+- Barra `FoxBossBar`. Corazón 32x32, armadura con orejas y 9 colas, logro `kill_kitsunakuma`.
+- Huevo (filas): diamante, farol de almas, diamante / polvo de blaze, lágrima de ghast, polvo de blaze /
+  diamante, farol de almas, diamante.
+
 ## Pendientes
-- Jefes: Enyvil, Kitsunakuma, The Overlord, Skultar, Time Controller.
+- Jefes: Enyvil, The Overlord, Skultar, Time Controller.
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.

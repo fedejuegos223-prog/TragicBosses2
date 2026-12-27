@@ -9,17 +9,16 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 public class EmpariahArmor implements ArmorMaterial {
     public static final EmpariahArmor INSTANCE = new EmpariahArmor();
-
-    @Override public int getDurabilityForSlot(EquipmentSlot slot) {
-        return switch (slot) { case HEAD -> 407; case CHEST -> 592; case LEGS -> 555; default -> 481; };
+    @Override public int getDurabilityForSlot(EquipmentSlot s) {
+        return s == EquipmentSlot.HEAD ? 407 : s == EquipmentSlot.CHEST ? 592 : s == EquipmentSlot.LEGS ? 555 : 481;
     }
-    @Override public int getDefenseForSlot(EquipmentSlot slot) {
-        return switch (slot) { case CHEST -> 8; case LEGS -> 6; default -> 3; };
+    @Override public int getDefenseForSlot(EquipmentSlot s) {
+        return s == EquipmentSlot.CHEST ? 8 : s == EquipmentSlot.LEGS ? 6 : 3;
     }
     @Override public int getEnchantmentValue() { return 15; }
     @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_NETHERITE; }
     @Override public Ingredient getRepairIngredient() { return Ingredient.of(Items.NETHERITE_INGOT); }
-    @Override public String getName() { return TragicBosses.ID + ":empariah"; }
+    @Override public String getName() { return "tragicbosses:empariah"; }
     @Override public float getToughness() { return 3.0F; }
     @Override public float getKnockbackResistance() { return 0.1F; }
 }

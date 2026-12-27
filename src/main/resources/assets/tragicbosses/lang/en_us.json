@@ -50,5 +50,15 @@
  "item.tragicbosses.polaris_helmet": "Casco de Polaris",
  "item.tragicbosses.polaris_chestplate": "Pechera de Polaris",
  "item.tragicbosses.polaris_leggings": "Pantalones de Polaris",
- "item.tragicbosses.polaris_boots": "Botas de Polaris"
+ "item.tragicbosses.polaris_boots": "Botas de Polaris",
+ "entity.tragicbosses.kitsunakuma": "Kitsunakuma",
+ "entity.tragicbosses.dark_orb": "Dark Orb",
+ "item.tragicbosses.kitsunakuma_spawn_egg": "Kitsunakuma Spawn Egg",
+ "advancements.tragicbosses.kill_kitsunakuma.title": "The Last Tail",
+ "advancements.tragicbosses.kill_kitsunakuma.description": "Defeat Kitsunakuma",
+ "item.tragicbosses.kitsunakuma_helmet": "Kitsunakuma Helmet",
+ "item.tragicbosses.kitsunakuma_chestplate": "Kitsunakuma Chestplate",
+ "item.tragicbosses.kitsunakuma_leggings": "Kitsunakuma Leggings",
+ "item.tragicbosses.kitsunakuma_boots": "Kitsunakuma Boots",
+ "item.tragicbosses.kitsunakuma_heart": "Kitsunakuma Heart"
 }
