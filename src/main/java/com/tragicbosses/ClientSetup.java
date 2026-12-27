@@ -20,6 +20,7 @@ public class ClientSetup {
         event.registerEntityRenderer(TragicBosses.AEGAR.get(), AegarRenderer::new);
         event.registerEntityRenderer(TragicBosses.CLAYMATION.get(), ClayRenderer::new);
         event.registerEntityRenderer(TragicBosses.EMPARIAH.get(), EmpariahRenderer::new);
+        event.registerEntityRenderer(TragicBosses.ICE_SHARD.get(), IceShardRenderer::new);
         event.registerEntityRenderer(TragicBosses.MUD_BALL.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.6F, false));
         event.registerEntityRenderer(TragicBosses.MORTAR.get(), ctx -> new ThrownItemRenderer<>(ctx, 3.5F, true));
     }

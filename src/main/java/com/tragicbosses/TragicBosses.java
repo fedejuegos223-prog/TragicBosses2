@@ -79,6 +79,10 @@ public class TragicBosses {
                 new Item.Properties().tab(CreativeModeTab.TAB_COMBAT).rarity(Rarity.EPIC).fireResistant()));
     }
 
+    public static final RegistryObject<EntityType<IceShard>> ICE_SHARD = ENTITIES.register("ice_shard",
+            () -> EntityType.Builder.<IceShard>of(IceShard::new, MobCategory.MISC)
+                    .sized(0.8F, 2.4F).clientTrackingRange(8).updateInterval(20).noSave().build("ice_shard"));
+
     public TragicBosses() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(bus);

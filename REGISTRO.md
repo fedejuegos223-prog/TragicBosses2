@@ -19,7 +19,7 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Empariah / Yeti (0.9.0, sin probar)
+## Empariah / Yeti (0.9.x)
 - Vida 185 (+20 en furia), armadura 22, golpe 16, 500 de experiencia, unos 4 bloques. Modelo nuevo (`EmpariahModel`).
 - Poderes: aliento helado (2 por segundo y congela, 3 s), rugido (4 y empuja, bajo media vida),
   picos de hielo en línea (12), carámbanos con marca previa (8, un solo golpe por tanda).
@@ -76,9 +76,13 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
   "De vuelta al barro" y "Cazador de tragedias"; iconos de armadura con borde definido.
   Al agregar un jefe: sumar su logro y su criterio en `hunter.json`.
 
-- 0.9.0 (pendiente de compilar y probar): Empariah completo; corazones nuevos de los 4 jefes; Claymation
+- 0.9.0 (probada: texturas bien tras subir 6 imágenes que faltaban; ataques de hielo poco visibles): Empariah completo; corazones nuevos de los 4 jefes; Claymation
   golpe 20, emerger 16, bola de barro 9; `mods.toml` corregido. Compilar siempre desde cero (el jar 0.8.0
   traía clases viejas: BossModel, BossRenderer, ShifterBase).
+
+- 0.9.1 (pendiente de compilar y probar): ataques del Yeti visibles. `IceShard`/`IceShardRenderer`
+  (picos y carámbanos 3D con bloques de hielo, círculo de aviso) y cono de aliento en `EmpariahRenderer`.
+  `BossModel.java` y `ShifterBase.java` no se usan: borrarlos si siguen en el repositorio.
 
 ## Pendientes
 - Jefes: Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.

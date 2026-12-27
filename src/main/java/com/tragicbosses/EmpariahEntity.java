@@ -79,6 +79,7 @@ public class EmpariahEntity extends BossBase {
                 marks[i] = target.position().add(random.nextGaussian() * spread, 0, random.nextGaussian() * spread);
             }
             hitOnce = false;
+            for (Vec3 mark : marks) IceShard.spawn(level, mark, true);
             startAction(ICICLES, 40);
             playSound(SoundEvents.PLAYER_HURT_FREEZE, 3F, 0.5F);
         }
@@ -87,9 +88,12 @@ public class EmpariahEntity extends BossBase {
 
     private void breathe(LivingEntity target, int t) {
         lookAt(target, 6F, 30F);
-        Vec3 mouth = position().add(0, 2.6, 0);
+        Vec3 mouth = position().add(0, 2.9, 0);
         Vec3 aim = target.position().add(0, 1, 0).subtract(mouth).normalize();
-        for (int i = 1; i <= 8; i++) send(ParticleTypes.SNOWFLAKE, mouth.add(aim.scale(i)), 3, i * 0.07, 0.02);
+        for (int i = 1; i <= 9; i++) {
+            send(ParticleTypes.SNOWFLAKE, mouth.add(aim.scale(i)), 10, i * 0.11, 0.05);
+            if (t % 3 == 0) send(ParticleTypes.CLOUD, mouth.add(aim.scale(i)), 2, i * 0.09, 0.01);
+        }
         Vec3 to = target.position().add(0, 1, 0).subtract(mouth);
         if (to.length() <= 9 && to.normalize().dot(aim) > 0.9 && hasLineOfSight(target)
                 && new Vec3(to.x, 0, to.z).normalize().dot(Vec3.directionFromRotation(0, getYRot())) > 0.75) {
@@ -103,7 +107,8 @@ public class EmpariahEntity extends BossBase {
     private void spike(int t) {
         Vec3 at = start.add(line.scale(2 + (20 - t) * 0.85));
         BlockParticleOption ice = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState());
-        for (int h = 0; h < 6; h++) send(ice, at.add(0, h * 0.35, 0), 8 - h, 0.25 - h * 0.035, 0);
+        if (t % 2 == 0) IceShard.spawn(level, at, false);
+        send(ice, at.add(0, 0.3, 0), 10, 0.4, 0.1);
         if (t % 3 == 0) playSound(SoundEvents.GLASS_BREAK, 1.5F, 0.7F);
         if (hitOnce) return;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(1, 2, 1), e -> e != this)) {
@@ -120,16 +125,6 @@ public class EmpariahEntity extends BossBase {
         BlockParticleOption ice = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState());
         for (Vec3 mark : marks) {
             if (mark == null) continue;
-            if (t > 14) {
-                for (int i = 0; i < 12; i++) {
-                    double a = i * Math.PI / 6;
-                    send(ParticleTypes.SNOWFLAKE, mark.add(Math.cos(a) * 1.3, 0.2, Math.sin(a) * 1.3), 1, 0, 0);
-                }
-            }
-            if (t <= 20 && t > 8) {
-                double height = (t - 8) * 0.6;
-                for (int h = 0; h < 4; h++) send(ice, mark.add(0, height + h * 0.35, 0), 6, 0.1, 0);
-            }
             if (t == 8) {
                 send(ice, mark.add(0, 0.4, 0), 50, 0.7, 0.1);
                 playSound(SoundEvents.GLASS_BREAK, 2F, 0.5F);
