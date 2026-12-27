@@ -8,12 +8,12 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Zorro original con 4 colas; en furia despliega las 9. */
+/** Zorro original con 4 colas. En furia se encienden llamas azules en las puntas. */
 public class KitsunakumaModel extends EntityModel<KitsunakumaEntity> {
     public static final ModelLayerLocation LAYER =
             new ModelLayerLocation(new ResourceLocation(TragicBosses.ID, "kitsunakuma"), "main");
     private static final String[] BASE = {"tailFR", "tailMR", "tailML", "tailFL"};
-    private static final String[] FURY = {"tailMid", "tailX1", "tailX2", "tailX3", "tailX4"};
+    private static final String[] FURY = {"tailMid"};
     private final ModelPart root;
 
     public KitsunakumaModel(ModelPart root) {
@@ -40,7 +40,7 @@ public class KitsunakumaModel extends EntityModel<KitsunakumaEntity> {
         for (String[] group : new String[][]{BASE, FURY}) {
             for (String name : group) {
                 ModelPart tail = part(name);
-                tail.visible = group == BASE || e.isHyper();
+                tail.visible = group == BASE; // siempre 4 colas
                 tail.xRot += Mth.sin(age * 0.12F + i) * 0.12F;
                 tail.zRot += Mth.cos(age * 0.1F + i * 1.7F) * 0.1F;
                 tail.getChild("flame").visible = e.isHyper();

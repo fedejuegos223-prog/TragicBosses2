@@ -101,13 +101,16 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - 0.11.0 (pendiente de compilar y probar): Kitsunakuma. EmpariahModel, EmpariahArmor y FrostBossBar se
   reconstruyeron desde el jar 0.10.0 porque faltaba su código fuente; comprobar el Yeti. Borradas texturas viejas.
 
+- 0.11.1 (pendiente de compilar y probar): Kitsunakuma ya no suma colas (4 fijas), armadura con 1 cola.
+  0.11.0 probada: ataques bien; faltaban imágenes (subidas aparte) y la receta del huevo.
+
 ## Kitsunakuma (0.11.0)
 - Vida 105 (+20 en furia), armadura 12, golpe 15, 500 de experiencia, unos 3 bloques. Modelo original
-  (`KitsuneGeometry`) con 4 colas; en furia despliega 9 con llamas azules.
+  (`KitsuneGeometry`) con 4 colas siempre; en furia se encienden llamas azules en las puntas.
 - Poderes: bolas de energía negra (`DarkOrb`, 11), teletransporte con llamarada naranja (excepción a "no
   repetir" pedida por el autor), latigazo de colas (13), mareo (náuseas), espejismo (15). Ataca más rápido
   con menos vida.
-- Barra `FoxBossBar`. Corazón 32x32, armadura con orejas y 9 colas, logro `kill_kitsunakuma`.
+- Barra `FoxBossBar`. Corazón 32x32, armadura con orejas y 1 cola, logro `kill_kitsunakuma`.
 - Huevo (filas): diamante, farol de almas, diamante / polvo de blaze, lágrima de ghast, polvo de blaze /
   diamante, farol de almas, diamante.
 

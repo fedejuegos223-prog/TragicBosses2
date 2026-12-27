@@ -97,22 +97,6 @@ public final class KitsuneGeometry {
         p_tailMid.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(-1F, -16.5F, 2F, 2, 2, 2), PartPose.ZERO);
         p_tailML.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(2F, -18F, 1F, 2, 2, 2), PartPose.ZERO);
         p_tailFL.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(4F, -18F, 2F, 2, 2, 2), PartPose.ZERO);
-        PartDefinition p_tailX1 = root.addOrReplaceChild("tailX1", CubeListBuilder.create().texOffs(0, 30).addBox(-2F, -8F, 0F, 4, 8, 4),
-            PartPose.offsetAndRotation(0F, 10F, 0F, -0.3F, 0F, -1.45F));
-        p_tailX1.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(0, 48).addBox(-1.5F, -15F, 0.5F, 3, 8, 3), PartPose.ZERO);
-        p_tailX1.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(-1F, -17F, 1F, 2, 2, 2), PartPose.ZERO);
-        PartDefinition p_tailX2 = root.addOrReplaceChild("tailX2", CubeListBuilder.create().texOffs(0, 30).addBox(-2F, -8F, 0F, 4, 8, 4),
-            PartPose.offsetAndRotation(0F, 10F, 0F, -1.15F, 0F, -0.22F));
-        p_tailX2.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(0, 48).addBox(-1.5F, -15F, 0.5F, 3, 8, 3), PartPose.ZERO);
-        p_tailX2.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(-1F, -17F, 1F, 2, 2, 2), PartPose.ZERO);
-        PartDefinition p_tailX3 = root.addOrReplaceChild("tailX3", CubeListBuilder.create().texOffs(0, 30).addBox(-2F, -8F, 0F, 4, 8, 4),
-            PartPose.offsetAndRotation(0F, 10F, 0F, -1.15F, 0F, 0.22F));
-        p_tailX3.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(0, 48).addBox(-1.5F, -15F, 0.5F, 3, 8, 3), PartPose.ZERO);
-        p_tailX3.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(-1F, -17F, 1F, 2, 2, 2), PartPose.ZERO);
-        PartDefinition p_tailX4 = root.addOrReplaceChild("tailX4", CubeListBuilder.create().texOffs(0, 30).addBox(-2F, -8F, 0F, 4, 8, 4),
-            PartPose.offsetAndRotation(0F, 10F, 0F, -0.3F, 0F, 1.45F));
-        p_tailX4.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(0, 48).addBox(-1.5F, -15F, 0.5F, 3, 8, 3), PartPose.ZERO);
-        p_tailX4.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 60).addBox(-1F, -17F, 1F, 2, 2, 2), PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 64);
     }
 }

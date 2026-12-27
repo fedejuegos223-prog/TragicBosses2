@@ -75,11 +75,9 @@ public final class ArmorShapes {
         }
         if (fox && slot == EquipmentSlot.CHEST) {
             PartDefinition body = root.getChild("body");
-            for (int i = 0; i < 9; i++) {
-                PartDefinition tail = body.addOrReplaceChild("tail" + i, CubeListBuilder.create().texOffs(0, 40).addBox(-1, -9, 0, 2, 9, 2),
-                        PartPose.offsetAndRotation(0, 10, 3, -0.7F - (i % 2) * 0.25F, 0, (i - 4) * 0.34F));
-                box(tail, "tip", -1.5F, -12, -0.5F, 3, 3, 3);
-            }
+            PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 40).addBox(-1.5F, -1, 0, 3, 10, 3),
+                    PartPose.offsetAndRotation(0, 9, 3, 0.7F, 0, 0));
+            box(tail, "tip", -2, 8, -0.5F, 4, 4, 4);
         }
         if (fox && slot == EquipmentSlot.FEET) {
             for (int s : new int[]{-1, 1}) {

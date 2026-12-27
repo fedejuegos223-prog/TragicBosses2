@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "DSD",
+  "BGB",
+  "DSD"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "S": {
+   "item": "minecraft:soul_lantern"
+  },
+  "B": {
+   "item": "minecraft:blaze_powder"
+  },
+  "G": {
+   "item": "minecraft:ghast_tear"
+  }
+ },
+ "result": {
+  "item": "tragicbosses:kitsunakuma_spawn_egg"
+ }
+}
