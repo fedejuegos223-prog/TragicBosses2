@@ -13,6 +13,7 @@ public class ClientSetup {
         event.registerLayerDefinition(AegarModel.LAYER, AegarModel::createLayer);
         event.registerLayerDefinition(ClayModel.LAYER, ClayModel::createLayer);
         event.registerLayerDefinition(EmpariahModel.LAYER, EmpariahModel::createLayer);
+        event.registerLayerDefinition(PolarisModel.LAYER, PolarisModel::createLayer);
     }
 
     @SubscribeEvent
@@ -21,6 +22,8 @@ public class ClientSetup {
         event.registerEntityRenderer(TragicBosses.CLAYMATION.get(), ClayRenderer::new);
         event.registerEntityRenderer(TragicBosses.EMPARIAH.get(), EmpariahRenderer::new);
         event.registerEntityRenderer(TragicBosses.ICE_SHARD.get(), IceShardRenderer::new);
+        event.registerEntityRenderer(TragicBosses.POLARIS.get(), PolarisRenderer::new);
+        event.registerEntityRenderer(TragicBosses.STAR_FX.get(), StarFxRenderer::new);
         event.registerEntityRenderer(TragicBosses.MUD_BALL.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.6F, false));
         event.registerEntityRenderer(TragicBosses.MORTAR.get(), ctx -> new ThrownItemRenderer<>(ctx, 3.5F, true));
     }

@@ -19,8 +19,18 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
+## Polaris (0.10.0, sin probar)
+- Vida 160 (+20 en furia), 3.1 bloques, golpe 18, armadura 14 de noche y 0 de día. Flota.
+- Poderes: estrellas fugaces (12, máximo 3, con marca), invisibilidad, teletransporte, clones bajo media
+  vida (desaparecen de un golpe), robo de experiencia, ceguera con el golpe (excepción a "no repetir"
+  pedida por el autor). No cambia la hora del mundo.
+- Barra `PolarisBossBar`. Corazón, armadura con aureola y cristales giratorios (`PolarisArmorModel`), logro.
+- Huevo (filas): diamante, obsidiana llorosa, diamante / ojo de ender, lágrima de ghast, ojo de ender /
+  diamante, obsidiana llorosa, diamante.
+- Daño del Yeti desde 0.10.0: golpe 19, picos 15, carámbano 11, aliento 3, rugido 6.
+
 ## Empariah / Yeti (0.9.x)
-- Vida 185 (+20 en furia), armadura 22, golpe 16, 500 de experiencia, unos 4 bloques. Modelo nuevo (`EmpariahModel`).
+- Vida 185 (+20 en furia), armadura 22, golpe 19 (0.10.0), 500 de experiencia, unos 4 bloques. Modelo nuevo (`EmpariahModel`).
 - Poderes: aliento helado (2 por segundo y congela, 3 s), rugido (4 y empuja, bajo media vida),
   picos de hielo en línea (12), carámbanos con marca previa (8, un solo golpe por tanda).
 - Barra celeste con copos (`FrostBossBar`). Suelta corazón y armadura (protección como netherite).
@@ -80,12 +90,15 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
   golpe 20, emerger 16, bola de barro 9; `mods.toml` corregido. Compilar siempre desde cero (el jar 0.8.0
   traía clases viejas: BossModel, BossRenderer, ShifterBase).
 
-- 0.9.1 (pendiente de compilar y probar): ataques del Yeti visibles. `IceShard`/`IceShardRenderer`
+- 0.9.1 (probada: funciona): ataques del Yeti visibles. `IceShard`/`IceShardRenderer`
   (picos y carámbanos 3D con bloques de hielo, círculo de aviso) y cono de aliento en `EmpariahRenderer`.
   `BossModel.java` y `ShifterBase.java` no se usan: borrarlos si siguen en el repositorio.
 
+- Regla: los ataques de todos los jefes deben verse claramente (figuras 3D o rayos, no solo partículas).
+- 0.10.0 (pendiente de compilar y probar): Polaris completo y subida de daño del Yeti.
+
 ## Pendientes
-- Jefes: Enyvil, Kitsunakuma, The Overlord, Polaris, Skultar, Time Controller.
+- Jefes: Enyvil, Kitsunakuma, The Overlord, Skultar, Time Controller.
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.

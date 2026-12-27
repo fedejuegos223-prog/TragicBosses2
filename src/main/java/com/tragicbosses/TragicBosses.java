@@ -83,6 +83,26 @@ public class TragicBosses {
             () -> EntityType.Builder.<IceShard>of(IceShard::new, MobCategory.MISC)
                     .sized(0.8F, 2.4F).clientTrackingRange(8).updateInterval(20).noSave().build("ice_shard"));
 
+    public static final RegistryObject<EntityType<PolarisEntity>> POLARIS = ENTITIES.register("polaris",
+            () -> EntityType.Builder.of(PolarisEntity::new, MobCategory.MONSTER)
+                    .sized(1.1F, 3.1F).fireImmune().clientTrackingRange(10).build("polaris"));
+    public static final RegistryObject<EntityType<StarFx>> STAR_FX = ENTITIES.register("star_fx",
+            () -> EntityType.Builder.<StarFx>of(StarFx::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).noSave().build("star_fx"));
+    public static final RegistryObject<Item> POL_EGG = ITEMS.register("polaris_spawn_egg",
+            () -> new ForgeSpawnEggItem(POLARIS, 0x14123A, 0x9A50F0, new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+    public static final RegistryObject<Item> POL_HEART = ITEMS.register("polaris_heart",
+            () -> new Item(new Item.Properties().tab(CreativeModeTab.TAB_MISC).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> POL_HELMET = polArmor("polaris_helmet", EquipmentSlot.HEAD);
+    public static final RegistryObject<Item> POL_CHESTPLATE = polArmor("polaris_chestplate", EquipmentSlot.CHEST);
+    public static final RegistryObject<Item> POL_LEGGINGS = polArmor("polaris_leggings", EquipmentSlot.LEGS);
+    public static final RegistryObject<Item> POL_BOOTS = polArmor("polaris_boots", EquipmentSlot.FEET);
+
+    private static RegistryObject<Item> polArmor(String name, EquipmentSlot slot) {
+        return ITEMS.register(name, () -> new BossArmorItem("polaris", PolarisArmor.INSTANCE, slot,
+                new Item.Properties().tab(CreativeModeTab.TAB_COMBAT).rarity(Rarity.EPIC).fireResistant()));
+    }
+
     public TragicBosses() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(bus);
@@ -91,6 +111,7 @@ public class TragicBosses {
             e.put(AEGAR.get(), AegarEntity.attributes().build());
             e.put(CLAYMATION.get(), ClaymationEntity.attributes().build());
             e.put(EMPARIAH.get(), EmpariahEntity.attributes().build());
+            e.put(POLARIS.get(), PolarisEntity.attributes().build());
         });
     }
 }

@@ -47,6 +47,14 @@
      "type": "tragicbosses:empariah"
     }
    }
+  },
+  "polaris": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:polaris"
+    }
+   }
   }
  }
 }

@@ -33,7 +33,7 @@ public class EmpariahEntity extends BossBase {
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 185).add(Attributes.ARMOR, 22)
-                .add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 16)
+                .add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 19)
                 .add(Attributes.FOLLOW_RANGE, 32).add(Attributes.KNOCKBACK_RESISTANCE, 1);
     }
 
@@ -98,7 +98,7 @@ public class EmpariahEntity extends BossBase {
         if (to.length() <= 9 && to.normalize().dot(aim) > 0.9 && hasLineOfSight(target)
                 && new Vec3(to.x, 0, to.z).normalize().dot(Vec3.directionFromRotation(0, getYRot())) > 0.75) {
             target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze() + 40, target.getTicksFrozen() + 7));
-            if (t % 20 == 0) target.hurt(DamageSource.FREEZE, 2F);
+            if (t % 20 == 0) target.hurt(DamageSource.FREEZE, 3F);
         }
         if (t % 10 == 0) playSound(SoundEvents.SNOW_BREAK, 2F, 0.5F);
     }
@@ -112,7 +112,7 @@ public class EmpariahEntity extends BossBase {
         if (t % 3 == 0) playSound(SoundEvents.GLASS_BREAK, 1.5F, 0.7F);
         if (hitOnce) return;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(1, 2, 1), e -> e != this)) {
-            if (e.hurt(DamageSource.mobAttack(this), 12F)) {
+            if (e.hurt(DamageSource.mobAttack(this), 15F)) {
                 hitOnce = true;
                 e.setDeltaMovement(e.getDeltaMovement().add(0, 0.5, 0));
                 e.hurtMarked = true;
@@ -130,7 +130,7 @@ public class EmpariahEntity extends BossBase {
                 playSound(SoundEvents.GLASS_BREAK, 2F, 0.5F);
                 if (!hitOnce) {
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(mark, mark).inflate(1.3, 2, 1.3), e -> e != this)) {
-                        if (e.hurt(DamageSource.mobAttack(this), 8F)) hitOnce = true;
+                        if (e.hurt(DamageSource.mobAttack(this), 11F)) hitOnce = true;
                     }
                 }
             }
@@ -141,7 +141,7 @@ public class EmpariahEntity extends BossBase {
         playSound(SoundEvents.RAVAGER_ROAR, 4F, 0.4F);
         send(ParticleTypes.SNOWFLAKE, position().add(0, 2, 0), 250, 2.5, 0.35);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(7), e -> e != this)) {
-            e.hurt(DamageSource.mobAttack(this), 4F);
+            e.hurt(DamageSource.mobAttack(this), 6F);
             knock(e, 1.8, 0.5);
         }
     }

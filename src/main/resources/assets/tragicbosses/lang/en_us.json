@@ -41,5 +41,14 @@
  "item.tragicbosses.empariah_helmet": "Casco de Empariah",
  "item.tragicbosses.empariah_chestplate": "Pechera de Empariah",
  "item.tragicbosses.empariah_leggings": "Pantalones de Empariah",
- "item.tragicbosses.empariah_boots": "Botas de Empariah"
+ "item.tragicbosses.empariah_boots": "Botas de Empariah",
+ "advancements.tragicbosses.kill_polaris.title": "La estrella se apaga",
+ "advancements.tragicbosses.kill_polaris.description": "Derrota a Polaris",
+ "entity.tragicbosses.polaris": "Polaris",
+ "item.tragicbosses.polaris_spawn_egg": "Huevo de Polaris",
+ "item.tragicbosses.polaris_heart": "Corazón de Polaris",
+ "item.tragicbosses.polaris_helmet": "Casco de Polaris",
+ "item.tragicbosses.polaris_chestplate": "Pechera de Polaris",
+ "item.tragicbosses.polaris_leggings": "Pantalones de Polaris",
+ "item.tragicbosses.polaris_boots": "Botas de Polaris"
 }

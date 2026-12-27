@@ -12,7 +12,7 @@ public final class ArmorShapes {
     private static final Map<String, HumanoidModel<net.minecraft.world.entity.LivingEntity>> CACHE = new HashMap<>();
 
     public static HumanoidModel<?> get(String set, EquipmentSlot slot) {
-        return CACHE.computeIfAbsent(set + slot.getName(), k -> new HumanoidModel<>(build(set, slot)));
+        return CACHE.computeIfAbsent(set + slot.getName(), k -> set.equals("polaris") ? new PolarisArmorModel(build(set, slot)) : new HumanoidModel<>(build(set, slot)));
     }
 
     private static void box(PartDefinition part, String name, float x, float y, float z, int w, int h, int d) {
@@ -23,7 +23,8 @@ public final class ArmorShapes {
         MeshDefinition mesh = HumanoidModel.createMesh(new CubeDeformation(slot == EquipmentSlot.LEGS ? 0.5F : 1.0F), 0.0F);
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
-        boolean apis = set.equals("apis"), aegar = set.equals("aegar"), frost = set.equals("empariah");
+        boolean apis = set.equals("apis"), aegar = set.equals("aegar"), frost = set.equals("empariah") || set.equals("polaris");
+        boolean star = set.equals("polaris");
         if (slot == EquipmentSlot.HEAD) {
             PartDefinition head = root.getChild("head");
             if (apis) {
@@ -64,6 +65,22 @@ public final class ArmorShapes {
                     box(leg, "toe_b", 1, 10, -5, 1, 2, 2);
                 }
             }
+        }
+        PartDefinition halo = root.getChild("head").addOrReplaceChild("halo", CubeListBuilder.create(), PartPose.offset(0, -5, 7));
+        if (star && slot == EquipmentSlot.HEAD) {
+            box(halo, "up", -0.5F, -8, 0, 1, 3, 1);
+            box(halo, "down", -0.5F, 5, 0, 1, 3, 1);
+            box(halo, "left", 5, -0.5F, 0, 3, 1, 1);
+            box(halo, "right", -8, -0.5F, 0, 3, 1, 1);
+            for (int sx : new int[]{-1, 1}) {
+                for (int sy : new int[]{-1, 1}) box(halo, "dot" + sx + sy, sx * 4 - 0.5F, sy * 4 - 0.5F, 0, 1, 1, 1);
+            }
+        }
+        PartDefinition orbit = root.getChild("body").addOrReplaceChild("orbit", CubeListBuilder.create(), PartPose.ZERO);
+        if (star && slot == EquipmentSlot.CHEST) {
+            box(orbit, "a", -10, -3, 0, 1, 2, 1);
+            box(orbit, "b", 9, -1, 0, 1, 2, 1);
+            box(orbit, "c", 0, -2, 8, 1, 2, 1);
         }
         return LayerDefinition.create(mesh, 64, 64).bakeRoot();
     }

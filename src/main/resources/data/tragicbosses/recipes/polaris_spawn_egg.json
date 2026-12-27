@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["DCD", "ETE", "DCD"], "key": {"D": {"item": "minecraft:diamond"}, "C": {"item": "minecraft:crying_obsidian"}, "E": {"item": "minecraft:ender_eye"}, "T": {"item": "minecraft:ghast_tear"}}, "result": {"item": "tragicbosses:polaris_spawn_egg"}}
