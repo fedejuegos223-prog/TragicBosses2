@@ -19,7 +19,16 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Polaris (0.10.0, sin probar)
+## Skultar (0.12.0, sin probar)
+- Vida 295 (+20 en furia), armadura 20, golpe 20 (marchita), 500 de experiencia, 3.6 bloques.
+- Poderes: guadaña bumerán (13), siega en arco (16, se cura 8), alza 3 esqueletos, sentencia de muerte
+  (18 tras 3 s; se evita haciéndole 10 de daño o rompiendo la línea de visión).
+- Archivos propios `Skultar*` (registro aparte, como Apis). Barra de hueso con calaveras.
+- Huevo (filas): diamante, calavera de esqueleto wither, diamante / bloque de hueso, lágrima de ghast,
+  bloque de hueso / diamante, bloque de hueso, diamante.
+- Logro "Burlar a la muerte".
+
+## Polaris (0.10.0, probado)
 - Vida 160 (+20 en furia), 3.1 bloques, golpe 18, armadura 14 de noche y 0 de día. Flota.
 - Poderes: estrellas fugaces (12, máximo 3, con marca), invisibilidad, teletransporte, clones bajo media
   vida (desaparecen de un golpe), robo de experiencia, ceguera con el golpe (excepción a "no repetir"
@@ -114,8 +123,12 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - Huevo (filas): diamante, farol de almas, diamante / polvo de blaze, lágrima de ghast, polvo de blaze /
   diamante, farol de almas, diamante.
 
+- 0.11.1: probada por el autor.
+- 0.12.0 (pendiente de compilar y probar): Skultar completo.
+- Regla: nombrar los .zip con el nombre del mod y la versión. Revisar que no falte ninguna textura.
+
 ## Pendientes
-- Jefes: Enyvil, The Overlord, Skultar, Time Controller.
+- Jefes: Enyvil, The Overlord, Time Controller.
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.

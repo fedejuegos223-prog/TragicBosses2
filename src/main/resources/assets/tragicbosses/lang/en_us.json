@@ -60,5 +60,14 @@
  "item.tragicbosses.kitsunakuma_chestplate": "Kitsunakuma Chestplate",
  "item.tragicbosses.kitsunakuma_leggings": "Kitsunakuma Leggings",
  "item.tragicbosses.kitsunakuma_boots": "Kitsunakuma Boots",
- "item.tragicbosses.kitsunakuma_heart": "Kitsunakuma Heart"
+ "item.tragicbosses.kitsunakuma_heart": "Kitsunakuma Heart",
+ "advancements.tragicbosses.kill_skultar.title": "Burlar a la muerte",
+ "advancements.tragicbosses.kill_skultar.description": "Derrota a Skultar",
+ "entity.tragicbosses.skultar": "Skultar",
+ "item.tragicbosses.skultar_spawn_egg": "Huevo de Skultar",
+ "item.tragicbosses.skultar_heart": "Corazón de Skultar",
+ "item.tragicbosses.skultar_helmet": "Casco de Skultar",
+ "item.tragicbosses.skultar_chestplate": "Pechera de Skultar",
+ "item.tragicbosses.skultar_leggings": "Pantalones de Skultar",
+ "item.tragicbosses.skultar_boots": "Botas de Skultar"
 }

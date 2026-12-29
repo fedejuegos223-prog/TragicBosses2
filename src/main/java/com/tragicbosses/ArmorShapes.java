@@ -25,6 +25,28 @@ public final class ArmorShapes {
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
         boolean apis = set.equals("apis"), aegar = set.equals("aegar"), frost = set.equals("empariah") || set.equals("polaris");
         boolean star = set.equals("polaris"), fox = set.equals("kitsunakuma");
+        if (set.equals("skultar")) {
+            if (slot == EquipmentSlot.HEAD) {
+                PartDefinition head = root.getChild("head");
+                for (int s : new int[]{-1, 1}) {
+                    box(head, "horn_a" + s, s < 0 ? -8 : 5, -8, -2, 3, 2, 2);
+                    box(head, "horn_b" + s, s < 0 ? -9 : 7, -13, -2, 2, 6, 2);
+                    box(head, "crown" + s, s < 0 ? -4 : 3, -12, -4, 1, 3, 1);
+                }
+            }
+            if (slot == EquipmentSlot.CHEST) {
+                for (int s : new int[]{-1, 1}) {
+                    PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
+                    box(arm, "bone_tip", s < 0 ? -7 : 5, -6, -1, 2, 4, 2);
+                }
+            }
+            if (slot == EquipmentSlot.FEET) {
+                for (int s : new int[]{-1, 1}) {
+                    PartDefinition leg = root.getChild(s < 0 ? "right_leg" : "left_leg");
+                    for (int c = -2; c <= 1; c += 3) box(leg, "claw" + c, c, 11, -5, 1, 1, 2);
+                }
+            }
+        }
         if (fox && slot == EquipmentSlot.HEAD) {
             PartDefinition head = root.getChild("head");
             for (int s : new int[]{-1, 1}) {
