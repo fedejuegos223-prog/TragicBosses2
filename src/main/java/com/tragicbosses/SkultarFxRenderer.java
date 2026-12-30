@@ -31,9 +31,13 @@ public class SkultarFxRenderer extends EntityRenderer<SkultarFx> {
             pose.mulPose(Vector3f.YP.rotationDegrees(age * 40F));
             BlockState bone = Blocks.BONE_BLOCK.defaultBlockState(), blade = Blocks.IRON_BLOCK.defaultBlockState();
             box(pose, buffers, bone, -1.5F, 0F, -0.12F, 3F, 0.22F, 0.24F);
-            box(pose, buffers, blade, 1.25F, 0F, 0F, 0.3F, 0.16F, 0.9F);
-            box(pose, buffers, blade, 0.85F, 0F, 0.75F, 0.55F, 0.14F, 0.35F);
-            box(pose, buffers, Blocks.REDSTONE_BLOCK.defaultBlockState(), 0.45F, 0F, 0.95F, 0.5F, 0.12F, 0.25F);
+            // una sola hoja larga que se curva y termina en punta
+            pose.translate(1.4F, 0F, 0F);
+            pose.mulPose(Vector3f.YP.rotationDegrees(-15F));
+            box(pose, buffers, blade, -0.2F, 0F, 0F, 0.4F, 0.14F, 1.1F);
+            pose.translate(0F, 0F, 1.05F);
+            pose.mulPose(Vector3f.YP.rotationDegrees(-30F));
+            box(pose, buffers, blade, -0.14F, 0.01F, 0F, 0.28F, 0.12F, 0.7F);
         } else if (e.mode() == SkultarFx.SLASH) {
             // media luna roja delante de la parca
             float base = (e.getYRot() + 90F) * ((float) Math.PI / 180F);

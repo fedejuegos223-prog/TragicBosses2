@@ -48,16 +48,11 @@ public class SkultarModel extends EntityModel<SkultarEntity> {
         head.addOrReplaceChild("horn_cr", CubeListBuilder.create().texOffs(126, 92).addBox(-10F, -21F, -2F, 2, 3, 2), PartPose.ZERO);
         head.addOrReplaceChild("horn_cl", CubeListBuilder.create().texOffs(134, 92).addBox(8F, -21F, -2F, 2, 3, 2), PartPose.ZERO);
         PartDefinition right_arm = mesh.getRoot().addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-12F, -15F, 0F));
-        right_arm.addOrReplaceChild("pole", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, -6F, -9F, 2, 45, 2), PartPose.ZERO);
         right_arm.addOrReplaceChild("pauldron", CubeListBuilder.create().texOffs(120, 0).addBox(-7F, -6F, -6F, 11, 8, 12), PartPose.ZERO);
         right_arm.addOrReplaceChild("fore", CubeListBuilder.create().texOffs(212, 0).addBox(-5F, 16F, -3F, 6, 13, 6), PartPose.ZERO);
         right_arm.addOrReplaceChild("upper", CubeListBuilder.create().texOffs(24, 47).addBox(-4F, 2F, -2F, 4, 14, 4), PartPose.ZERO);
-        right_arm.addOrReplaceChild("blade_b", CubeListBuilder.create().texOffs(56, 47).addBox(-3F, -9F, -22F, 1, 5, 12), PartPose.ZERO);
         right_arm.addOrReplaceChild("rag", CubeListBuilder.create().texOffs(82, 47).addBox(-6F, 2F, -5F, 8, 6, 10), PartPose.ZERO);
-        right_arm.addOrReplaceChild("edge", CubeListBuilder.create().texOffs(38, 66).addBox(-3F, -4F, -22F, 1, 2, 12), PartPose.ZERO);
-        right_arm.addOrReplaceChild("blade_c", CubeListBuilder.create().texOffs(144, 66).addBox(-3F, -5F, -28F, 1, 5, 8), PartPose.ZERO);
         right_arm.addOrReplaceChild("hand", CubeListBuilder.create().texOffs(168, 80).addBox(-5F, 29F, -3F, 6, 5, 6), PartPose.ZERO);
-        right_arm.addOrReplaceChild("blade_a", CubeListBuilder.create().texOffs(216, 80).addBox(-4F, -10F, -10F, 3, 4, 7), PartPose.ZERO);
         right_arm.addOrReplaceChild("sp1", CubeListBuilder.create().texOffs(30, 92).addBox(-5F, -12F, -4F, 3, 6, 3), PartPose.ZERO);
         right_arm.addOrReplaceChild("sp2", CubeListBuilder.create().texOffs(110, 92).addBox(-7F, -10F, 2F, 2, 4, 2), PartPose.ZERO);
         PartDefinition left_arm = mesh.getRoot().addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(12F, -15F, 0F));
@@ -78,6 +73,14 @@ public class SkultarModel extends EntityModel<SkultarEntity> {
         left_leg.addOrReplaceChild("thigh", CubeListBuilder.create().texOffs(128, 66).addBox(-2F, 0F, -2F, 4, 9, 4), PartPose.ZERO);
         PartDefinition cape = mesh.getRoot().addOrReplaceChild("cape", CubeListBuilder.create(), PartPose.offset(0F, -17F, 6F));
         cape.addOrReplaceChild("cloth", CubeListBuilder.create().texOffs(8, 0).addBox(-12F, 0F, 0F, 24, 38, 1), PartPose.ZERO);
+        // guadaña: el palo atraviesa la mano y la hoja cae hacia afuera
+        PartDefinition scythe = right_arm.addOrReplaceChild("scythe", CubeListBuilder.create().texOffs(0, 200).addBox(-1F, -36F, -1F, 2, 44, 2),
+                PartPose.offsetAndRotation(-2F, 31F, 0F, -0.1F, 0F, -0.32F));
+        scythe.addOrReplaceChild("knot", CubeListBuilder.create().texOffs(75, 200).addBox(-2F, -2F, -2F, 4, 4, 4), PartPose.offset(0F, -35F, 0F));
+        PartDefinition blade = scythe.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(10, 200).addBox(-18F, -2F, -0.5F, 18, 6, 1),
+                PartPose.offsetAndRotation(0F, -35F, 0F, 0F, 0F, -0.45F));
+        blade.addOrReplaceChild("point", CubeListBuilder.create().texOffs(50, 200).addBox(-10F, 0F, -0.5F, 10, 3, 1),
+                PartPose.offsetAndRotation(-17F, 0F, 0F, 0F, 0F, -0.45F));
         return LayerDefinition.create(mesh, 256, 256);
     }
 

@@ -71,6 +71,14 @@
      "type": "tragicbosses:skultar"
     }
    }
+  },
+  "time_controller": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:time_controller"
+    }
+   }
   }
  }
 }

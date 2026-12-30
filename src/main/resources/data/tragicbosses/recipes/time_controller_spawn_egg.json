@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["GCG", "PTP", "GEG"], "key": {"G": {"item": "minecraft:gold_block"}, "C": {"item": "minecraft:clock"}, "P": {"item": "minecraft:ender_pearl"}, "T": {"item": "minecraft:ghast_tear"}, "E": {"item": "minecraft:emerald_block"}}, "result": {"item": "tragicbosses:time_controller_spawn_egg"}}

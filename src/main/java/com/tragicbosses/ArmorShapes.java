@@ -25,6 +25,21 @@ public final class ArmorShapes {
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
         boolean apis = set.equals("apis"), aegar = set.equals("aegar"), frost = set.equals("empariah") || set.equals("polaris");
         boolean star = set.equals("polaris"), fox = set.equals("kitsunakuma");
+        if (set.equals("time_controller")) {
+            if (slot == EquipmentSlot.HEAD) {
+                PartDefinition head = root.getChild("head");
+                for (int i = -1; i <= 1; i++) box(head, "crown" + i, i * 3 - 1, -12, -5, 2, i == 0 ? 4 : 3, 2);
+                box(head, "bit_a", -8, -11, 0, 2, 2, 2);
+                box(head, "bit_b", 6, -12, 0, 2, 2, 2);
+            }
+            if (slot == EquipmentSlot.CHEST) {
+                for (int s : new int[]{-1, 1}) {
+                    PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
+                    box(arm, "shard", s < 0 ? -7 : 5, -6, -1, 2, 3, 2);
+                    box(arm, "bit", s < 0 ? -9 : 7, -1, 0, 2, 2, 2);
+                }
+            }
+        }
         if (set.equals("skultar")) {
             if (slot == EquipmentSlot.HEAD) {
                 PartDefinition head = root.getChild("head");

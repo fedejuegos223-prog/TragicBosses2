@@ -69,5 +69,14 @@
  "item.tragicbosses.skultar_helmet": "Casco de Skultar",
  "item.tragicbosses.skultar_chestplate": "Pechera de Skultar",
  "item.tragicbosses.skultar_leggings": "Pantalones de Skultar",
- "item.tragicbosses.skultar_boots": "Botas de Skultar"
+ "item.tragicbosses.skultar_boots": "Botas de Skultar",
+ "advancements.tragicbosses.kill_time_controller.title": "Fuera del tiempo",
+ "advancements.tragicbosses.kill_time_controller.description": "Derrota a Time Controller",
+ "entity.tragicbosses.time_controller": "Time Controller",
+ "item.tragicbosses.time_controller_spawn_egg": "Huevo de Time Controller",
+ "item.tragicbosses.time_controller_heart": "Corazón de Time Controller",
+ "item.tragicbosses.time_controller_helmet": "Casco de Time Controller",
+ "item.tragicbosses.time_controller_chestplate": "Pechera de Time Controller",
+ "item.tragicbosses.time_controller_leggings": "Pantalones de Time Controller",
+ "item.tragicbosses.time_controller_boots": "Botas de Time Controller"
 }

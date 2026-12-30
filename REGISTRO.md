@@ -19,7 +19,14 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Skultar (0.12.0, sin probar)
+## Time Controller (0.13.0, sin probar)
+- Vida 465 (+20 en furia), armadura 18, golpe 18 (debilidad), modelo ORIGINAL (17 cubos flotantes, ~3.8 bloques): no cambiarlo. 500 de experiencia.
+- Poderes: agujas de reloj que barren (12, se saltan), rebobinado (te devuelve donde estabas hace 4 s, 8),
+  reloj de arena que estalla (14, radio 3.5, avisa 2 s). Texturas en `textures/effect/time_*.png`.
+- Archivos `Time*`. Huevo (filas): bloque de oro, reloj, bloque de oro / perla de ender, lágrima de ghast,
+  perla de ender / bloque de oro, bloque de esmeralda, bloque de oro. Logro "Fuera del tiempo".
+
+## Skultar (0.12.0, probado; 0.13.0 corrige la guadaña)
 - Vida 295 (+20 en furia), armadura 20, golpe 20 (marchita), 500 de experiencia, 3.6 bloques.
 - Poderes: guadaña bumerán (13), siega en arco (16, se cura 8), alza 3 esqueletos, sentencia de muerte
   (18 tras 3 s; se evita haciéndole 10 de daño o rompiendo la línea de visión).
@@ -127,8 +134,12 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - 0.12.0 (pendiente de compilar y probar): Skultar completo.
 - Regla: nombrar los .zip con el nombre del mod y la versión. Revisar que no falte ninguna textura.
 
+- 0.13.0 (pendiente de compilar y probar): Time Controller y guadaña de Skultar sostenida en la mano.
+
+- 0.13.1 (pendiente de compilar y probar): Time Controller vuelve a su modelo y textura originales.
+
 ## Pendientes
-- Jefes: Enyvil, The Overlord, Time Controller.
+- Jefes: Enyvil, The Overlord, 
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.
