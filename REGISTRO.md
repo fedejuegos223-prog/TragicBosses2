@@ -19,18 +19,29 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Enyvil (0.14.0, sin probar)
-- Vida 600 (+20 en furia), armadura 20, golpe 22, 500 de experiencia. Modelo y textura ORIGINALES
-  (`EnyvilGeometry`) a escala 1.8. Archivos `Enyvil*` (registro propio).
-- Poderes: tormenta de rayos oscuros (16, con círculo de aviso), rayo tractor (atrae, 4 cada medio s),
-  mirada del terror (8, oscuridad y debilidad), 3 cristales que reducen el daño 75 % y se rompen a golpes.
-  Texturas en `textures/effect/enyvil_*.png`.
-- Huevo (filas): netherita, estrella del Nether, netherita / fragmento de eco, lágrima de ghast, fragmento
-  de eco / netherita, obsidiana llorosa, netherita. Logro "Cerrar el ojo".
+## The Overlord (1.0.0, sin probar)
+- Modelos y texturas ORIGINALES. Tres formas en una entidad (`phase`): capullo 665, combate 1000, núcleo 665.
+  Solo el núcleo suelta botín, logro y experiencia. Daño recibido tope 40 por golpe.
+- Capullo: enjambre (se dispersa de un golpe), defensores, pulso. Combate: hackeo (mezcla la barra rápida),
+  garfio, salto, anomalía. Núcleo: morteros, anomalía, enjambre; solo se lo daña cuando baja.
+- Huevo (filas): bloque de netherita, estrella del Nether, bloque de netherita / cristal del End, lágrima
+  de ghast, cristal del End / netherita, estrella, netherita. Logro "El fin del dominio".
+- Pestaña creativa del mod: `OverlordRegistry.TAB` (incluye todo item del namespace; los nuevos entran solos).
 
-## Time Controller (0.13.0; 0.14.0 suma detener el tiempo)
-- Nuevo en 0.14.0: detener el tiempo (`TimeStop`): 1.5 s de aviso (se evita ocultándose) y 3 s sin poder
-  moverse, atacar ni usar objetos. Cada 17 s (12 s en furia).
+## Cómo agregar algo en el futuro
+- Cada jefe nuevo: archivos propios `NombreRegistry/Client/Entity/...` (ver `Skultar*`), sin tocar los demás.
+- Sumar idiomas, modelos de item, receta, logro y entrada en `hunter.json`; forma de armadura en `ArmorShapes`.
+- Subir la versión en `build.gradle` y `mods.toml`.
+
+## Enyvil (0.14.0, probado)
+- Modelo y textura ORIGINALES (no cambiarlos), escala 2.55. Vida 600 (+20 en furia), armadura 10, golpe 24.
+- Poderes originales: rayo oscuro (13, con marca), rayo tractor (se corta con 15 de daño o tapándose),
+  tormenta en furia, cristal oscuro que lo cura (se rompe de un golpe). Texturas `textures/effect/enyvil_*`.
+- Huevo (filas): bloque de diamante, estrella del Nether, bloque de diamante / lingote de netherita,
+  lágrima de ghast, lingote de netherita / obsidiana llorosa, ojo de ender, obsidiana llorosa.
+- Logro "Cerrar el ojo". Archivos `Enyvil*`.
+
+## Time Controller (0.13.0)
 - Vida 465 (+20 en furia), armadura 18, golpe 18 (debilidad), modelo ORIGINAL (17 cubos flotantes, ~3.8 bloques): no cambiarlo. 500 de experiencia.
 - Poderes: agujas de reloj que barren (12, se saltan), rebobinado (te devuelve donde estabas hace 4 s, 8),
   reloj de arena que estalla (14, radio 3.5, avisa 2 s). Texturas en `textures/effect/time_*.png`.
@@ -149,10 +160,14 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 
 - 0.13.1 (pendiente de compilar y probar): Time Controller vuelve a su modelo y textura originales.
 
-- 0.14.0 (pendiente de compilar y probar): Enyvil y "detener el tiempo" del Time Controller.
+- 0.14.0 (pendiente de compilar y probar): Enyvil; Time Controller detiene el tiempo (2 s, se evita
+  saliendo del reloj; excepción a "no repetir" pedida por el autor).
+
+- 1.0.0 (pendiente de compilar y probar): The Overlord y pestaña creativa. Los 10 jefes están hechos.
+- Archivos sin uso a borrar a mano en GitHub: `BossModel.java`, `BossRenderer.java`, `ShifterBase.java`.
 
 ## Pendientes
-- Jefes: The Overlord.
+- Jefes: Enyvil, The Overlord, 
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.

@@ -40,18 +40,39 @@ public final class ArmorShapes {
                 }
             }
         }
-        if (set.equals("enyvil")) {
+        if (set.equals("overlord")) {
             if (slot == EquipmentSlot.HEAD) {
                 PartDefinition head = root.getChild("head");
-                for (int i = -2; i <= 2; i++) box(head, "crown" + i, i * 2.4F - 1, -11 - (i * i), -3, 2, 3 + i * i, 2);
-                box(head, "eye", -2, -6, -6, 4, 3, 1);
+                for (int i = -2; i <= 2; i++) box(head, "crest" + i, i * 2, -11 - (i % 2 == 0 ? 2 : 0), -2 + Math.abs(i), 1, 3, 1);
             }
             if (slot == EquipmentSlot.CHEST) {
                 for (int s : new int[]{-1, 1}) {
                     PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
-                    box(arm, "spike_a", s < 0 ? -8 : 6, -7, -2, 2, 5, 2);
-                    box(arm, "spike_b", s < 0 ? -5 : 3, -8, 1, 2, 5, 2);
-                    box(arm, "plate", s < 0 ? -7 : 2, -3, -3, 5, 5, 6);
+                    for (int i = 0; i < 3; i++) box(arm, "spine" + i, s < 0 ? -7 : 5, -6 + i * 3, -2 + i, 2, 1, 1);
+                }
+            }
+            if (slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET) {
+                for (int s : new int[]{-1, 1}) {
+                    PartDefinition leg = root.getChild(s < 0 ? "right_leg" : "left_leg");
+                    for (int i = 0; i < 2; i++) {
+                        box(leg, "quill" + slot.getName() + i, s < 0 ? -4 : 3, (slot == EquipmentSlot.LEGS ? 1 : 7) + i * 3, 0, 1, 1, 2);
+                    }
+                }
+            }
+        }
+        if (set.equals("enyvil")) {
+            if (slot == EquipmentSlot.HEAD) {
+                PartDefinition head = root.getChild("head");
+                for (int s : new int[]{-1, 1}) {
+                    box(head, "thorn_a" + s, s < 0 ? -7 : 5, -10, -2, 2, 4, 2);
+                    box(head, "thorn_b" + s, s < 0 ? -4 : 2, -12, 1, 2, 3, 2);
+                }
+            }
+            if (slot == EquipmentSlot.CHEST) {
+                for (int s : new int[]{-1, 1}) {
+                    PartDefinition arm = root.getChild(s < 0 ? "right_arm" : "left_arm");
+                    box(arm, "thorn", s < 0 ? -7 : 5, -6, -1, 2, 4, 2);
+                    box(arm, "thorn2", s < 0 ? -8 : 6, -1, -1, 2, 2, 2);
                 }
             }
             if (slot == EquipmentSlot.FEET) {
