@@ -19,7 +19,18 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 - `build.gradle` (tarea `modFinal`) deja el jar en `build/dist/`. GitHub Actions: `.github/workflows/build.yml`.
 - Este archivo se incluye también dentro del .jar final.
 
-## Time Controller (0.13.0, sin probar)
+## Enyvil (0.14.0, sin probar)
+- Vida 600 (+20 en furia), armadura 20, golpe 22, 500 de experiencia. Modelo y textura ORIGINALES
+  (`EnyvilGeometry`) a escala 1.8. Archivos `Enyvil*` (registro propio).
+- Poderes: tormenta de rayos oscuros (16, con círculo de aviso), rayo tractor (atrae, 4 cada medio s),
+  mirada del terror (8, oscuridad y debilidad), 3 cristales que reducen el daño 75 % y se rompen a golpes.
+  Texturas en `textures/effect/enyvil_*.png`.
+- Huevo (filas): netherita, estrella del Nether, netherita / fragmento de eco, lágrima de ghast, fragmento
+  de eco / netherita, obsidiana llorosa, netherita. Logro "Cerrar el ojo".
+
+## Time Controller (0.13.0; 0.14.0 suma detener el tiempo)
+- Nuevo en 0.14.0: detener el tiempo (`TimeStop`): 1.5 s de aviso (se evita ocultándose) y 3 s sin poder
+  moverse, atacar ni usar objetos. Cada 17 s (12 s en furia).
 - Vida 465 (+20 en furia), armadura 18, golpe 18 (debilidad), modelo ORIGINAL (17 cubos flotantes, ~3.8 bloques): no cambiarlo. 500 de experiencia.
 - Poderes: agujas de reloj que barren (12, se saltan), rebobinado (te devuelve donde estabas hace 4 s, 8),
   reloj de arena que estalla (14, radio 3.5, avisa 2 s). Texturas en `textures/effect/time_*.png`.
@@ -138,8 +149,10 @@ Minecraft 1.19.2, Forge 43, mappings oficiales, Java 17. Port de jefes de Tragic
 
 - 0.13.1 (pendiente de compilar y probar): Time Controller vuelve a su modelo y textura originales.
 
+- 0.14.0 (pendiente de compilar y probar): Enyvil y "detener el tiempo" del Time Controller.
+
 ## Pendientes
-- Jefes: Enyvil, The Overlord, 
+- Jefes: The Overlord.
   Professor Nekoid NO va.
 - Vida acordada: Claymation 200, Empariah 185, Enyvil 600, Kitsunakuma 105, The Overlord 665 a 1000,
   Polaris 160, Skultar 295, Time Controller 465.

@@ -78,5 +78,16 @@
  "item.tragicbosses.time_controller_helmet": "Casco de Time Controller",
  "item.tragicbosses.time_controller_chestplate": "Pechera de Time Controller",
  "item.tragicbosses.time_controller_leggings": "Pantalones de Time Controller",
- "item.tragicbosses.time_controller_boots": "Botas de Time Controller"
+ "item.tragicbosses.time_controller_boots": "Botas de Time Controller",
+ "entity.tragicbosses.enyvil": "Enyvil",
+ "entity.tragicbosses.enyvil_fx": "Enyvil Power",
+ "item.tragicbosses.enyvil_spawn_egg": "Enyvil Spawn Egg",
+ "message.tragicbosses.time_stop": "Time has stopped!",
+ "advancements.tragicbosses.kill_enyvil.title": "Close the Eye",
+ "advancements.tragicbosses.kill_enyvil.description": "Defeat Enyvil",
+ "item.tragicbosses.enyvil_helmet": "Enyvil Helmet",
+ "item.tragicbosses.enyvil_chestplate": "Enyvil Chestplate",
+ "item.tragicbosses.enyvil_leggings": "Enyvil Leggings",
+ "item.tragicbosses.enyvil_boots": "Enyvil Boots",
+ "item.tragicbosses.enyvil_heart": "Enyvil Heart"
 }

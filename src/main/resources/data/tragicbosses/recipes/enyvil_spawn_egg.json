@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "NSN",
+  "EGE",
+  "NCN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "S": {
+   "item": "minecraft:nether_star"
+  },
+  "E": {
+   "item": "minecraft:echo_shard"
+  },
+  "G": {
+   "item": "minecraft:ghast_tear"
+  },
+  "C": {
+   "item": "minecraft:crying_obsidian"
+  }
+ },
+ "result": {
+  "item": "tragicbosses:enyvil_spawn_egg"
+ }
+}

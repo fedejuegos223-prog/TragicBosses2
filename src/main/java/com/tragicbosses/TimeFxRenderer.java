@@ -25,7 +25,13 @@ public class TimeFxRenderer extends EntityRenderer<TimeFx> {
     public void render(TimeFx e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         float age = e.tickCount + partial;
         pose.pushPose();
-        if (e.mode() == TimeFx.HANDS) {
+        if (e.mode() == TimeFx.STOP) {
+            // El reloj se cierra mientras avisa y queda quieto al detener el tiempo
+            float r = age < 30 ? 4F - age * 0.08F : 1.6F;
+            pose.mulPose(Vector3f.YP.rotationDegrees(Math.min(age, 30F) * 12F));
+            floor(pose, buffers, CLOCK, -r, -r, r, r, 0.1F);
+            floor(pose, buffers, CLOCK, -r * 0.7F, -r * 0.7F, r * 0.7F, r * 0.7F, 2.3F);
+        } else if (e.mode() == TimeFx.HANDS) {
             floor(pose, buffers, CLOCK, -8F, -8F, 8F, 8F, 0.05F);
             hand(pose, buffers, TimeFx.angle(age), 8F, 0.45F);
             hand(pose, buffers, TimeFx.angle(age) * 0.5F + (float) Math.PI, 5F, 0.35F);

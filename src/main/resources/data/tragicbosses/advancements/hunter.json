@@ -79,6 +79,14 @@
      "type": "tragicbosses:time_controller"
     }
    }
+  },
+  "enyvil": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "tragicbosses:enyvil"
+    }
+   }
   }
  }
 }

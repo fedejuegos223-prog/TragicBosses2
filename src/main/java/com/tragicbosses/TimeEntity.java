@@ -19,7 +19,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Time Controller: agujas giratorias, rebobinado, reloj de arena y envejecimiento. */
 public class TimeEntity extends BossBase {
-    public static final int HANDS = 1, REWIND = 2, BOMB = 3;
+    public static final int HANDS = 1, REWIND = 2, BOMB = 3, STOP = 4;
+    private int stopCooldown = 200;
     private int cooldown = 60;
     private final ArrayDeque<Vec3> past = new ArrayDeque<>();
     private LivingEntity tracked;
@@ -50,6 +51,7 @@ public class TimeEntity extends BossBase {
         if (past.size() > 80) past.removeFirst();
 
         if (cooldown > 0) cooldown--;
+        if (stopCooldown > 0) stopCooldown--;
         int action = action(), t = actionTicks();
         if (action != 0) {
             getNavigation().stop();
@@ -59,6 +61,14 @@ public class TimeEntity extends BossBase {
             return;
         }
         if (cooldown > 0) return;
+        if (stopCooldown == 0 && distance <= 24 && hasLineOfSight(target)) {
+            startAction(STOP, 30);
+            TimeFx.stop(level, this, target);
+            playSound(SoundEvents.BELL_BLOCK, 4F, 0.5F);
+            stopCooldown = isHyper() ? 240 : 340;
+            cooldown = 100; // sin otros poderes mientras estás congelado
+            return;
+        }
         if (distance <= 9 && random.nextBoolean()) {
             startAction(HANDS, 80);
             TimeFx.spawn(level, position(), TimeFx.HANDS, this);

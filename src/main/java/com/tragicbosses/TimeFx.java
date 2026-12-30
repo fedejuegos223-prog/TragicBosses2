@@ -17,7 +17,8 @@ import net.minecraftforge.network.NetworkHooks;
 
 /** Poderes del Time Controller: agujas que barren, marca de rebobinado y reloj de arena. */
 public class TimeFx extends Entity {
-    public static final int HANDS = 0, MARK = 1, BOMB = 2;
+    public static final int HANDS = 0, MARK = 1, BOMB = 2, STOP = 3;
+    private LivingEntity victim;
     private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(TimeFx.class, EntityDataSerializers.INT);
     private LivingEntity owner;
     private int hitDelay;
@@ -35,6 +36,16 @@ public class TimeFx extends Entity {
         level.addFreshEntity(fx);
     }
 
+    /** Reloj sobre el objetivo: 1,5 s de aviso y luego 3 s congelado. */
+    public static void stop(Level level, LivingEntity owner, LivingEntity target) {
+        TimeFx fx = new TimeFx(TimeRegistry.FX, level);
+        fx.setPos(target.getX(), target.getY(), target.getZ());
+        fx.entityData.set(MODE, STOP);
+        fx.owner = owner;
+        fx.victim = target;
+        level.addFreshEntity(fx);
+    }
+
     public int mode() { return entityData.get(MODE); }
 
     // Ángulo de la aguja larga; la corta va a la mitad de velocidad
@@ -44,9 +55,25 @@ public class TimeFx extends Entity {
         super.tick();
         if (level.isClientSide) return;
         int mode = mode();
-        if (owner == null || !owner.isAlive() || tickCount > (mode == HANDS ? 80 : mode == MARK ? 30 : 50)) {
+        if (owner == null || !owner.isAlive() || tickCount > (mode == STOP ? 90 : mode == HANDS ? 80 : mode == MARK ? 30 : 50)) {
             discard();
             return;
+        }
+        if (mode == STOP) {
+            if (victim == null || !victim.isAlive()) {
+                discard();
+                return;
+            }
+            setPos(victim.getX(), victim.getY(), victim.getZ());
+            if (tickCount == 30) {
+                // Esconderse antes de que se complete evita quedar congelado
+                if (owner.hasLineOfSight(victim)) {
+                    TimeStop.freeze(victim, 60);
+                    playSound(SoundEvents.BEACON_DEACTIVATE, 4F, 0.5F);
+                } else {
+                    discard();
+                }
+            }
         }
         if (mode == HANDS) sweep();
         if (mode == BOMB && tickCount == 40) {
